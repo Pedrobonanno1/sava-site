@@ -1,0 +1,1212 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SAVA × contabilidade tradicional</title>
+<!--
+  A APRESENTAÇÃO NO SITE (savatecnologia.com.br/apresentacao/), 11/12/2026. É a "SAVA × contabilidade tradicional"
+  sem as cenas 3, 8 e 9 (versão de 05/12), com o MESMO conteúdo, em duas formas num arquivo só:
+  - no COMPUTADOR, o palco de sempre: as cenas uma embaixo da outra, setas do teclado, pontos no topo;
+  - no CELULAR, uma cena por tela, passando de lado como um carrossel, com a barra de progresso em cima e
+    "Próximo" embaixo; a cena que não cabe rola em pé por dentro.
+  Quem decide é o script logo abaixo, uma vez, ao abrir. Para ver a outra forma: ?formato=celular ou ?formato=computador.
+  Fora do índice do Google (noindex) e fora do sitemap: a página é para quem recebe o link.
+  Fonte e ferramentas: LINA Code/apresentacao-upgrade-cliente/site/ (LEIA-ME.md).
+-->
+<meta name="description" content="O que muda no seu mês, fluxo por fluxo: da escala do hospital à guia paga.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#13160F">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SAVA">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="SAVA × contabilidade tradicional">
+<meta property="og:description" content="O que muda no seu mês, fluxo por fluxo: da escala do hospital à guia paga.">
+<meta property="og:url" content="https://savatecnologia.com.br/apresentacao/">
+<meta property="og:image" content="https://savatecnologia.com.br/apresentacao/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Capa da apresentação: Contabilidade tradicional × SAVA. O que muda no seu mês, fluxo por fluxo, da escala do hospital à guia paga.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>
+/* Celular ou computador, decidido UMA vez, ao abrir (girar o aparelho não troca a forma).
+   Celular: o lado menor da tela do aparelho abaixo de 600 px (em pé ou deitado) ou a janela abaixo de 600 px.
+   O nome da classe tem "modo-" na frente porque ".celular" já é a moldura do iPhone da cena do app. */
+(function () {
+  var f = (location.search.match(/[?&]formato=(celular|computador)(?:&|$)/) || [])[1];
+  var curto = Math.min(screen.width || innerWidth, screen.height || innerHeight);
+  document.documentElement.classList.add('modo-' + (f || (curto < 600 || innerWidth < 600 ? 'celular' : 'computador')));
+})();
+</script>
+<style>[hidden]{display:none!important} img{max-width:100%}</style>
+<style>
+/* Palco escuro de apresentação, cena a cena (rolagem com encaixe); as telas do produto aparecem no
+   creme oficial da SAVA, como são de verdade. Tokens do app, verbatim. */
+:root {
+  --cream: #F7F5EF; --cream-deep: #ECE8DC; --fill: #EFEDE4;
+  --ink: #23261F; --ink-soft: #787C6C;
+  --sage: #75886A; --sage-deep: #333D2B; --sage-tint: #E4E9DA;
+  --steel: #6E8291; --steel-deep: #3C4C58; --steel-tint: #E2E9EE;
+  --dune: #8A7B63; --dune-tint: #EDE7DB;
+  --rose: #A97583; --rose-deep: #6E4653; --rose-tint: #F0E2E6;
+  --amber: #B98A44; --amber-deep: #7A5A2A; --amber-tint: #F6EBD7; --amber-light: #E3C692;
+  --white: #FFFFFF;
+  --serif: 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  /* palco */
+  --palco: #13160F; --palco-2: #1A1E16; --palco-3: #222720;
+  --texto: #F1EFE7; --texto-2: #AEB1A2; --texto-3: #7E826F;
+  --linha: rgba(241,239,231,.10); --linha-forte: rgba(241,239,231,.18);
+  --sage-luz: #A9BB9C; --amber-luz: #E3C692; --steel-luz: #A9BBC8;
+  --mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--palco); }
+body { margin: 0; background: var(--palco); color: var(--texto); font-family: var(--sans); font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--amber-light); outline-offset: 3px; border-radius: 8px; }
+.num { font-variant-numeric: tabular-nums; }
+
+#fundo { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+
+/* barra do topo */
+.topo { position: fixed; top: 0; left: 0; right: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: calc(env(safe-area-inset-top, 0px) + 14px) clamp(16px, 4vw, 40px) 14px; background: linear-gradient(var(--palco) 30%, rgba(19,22,15,0)); }
+.marca { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .02em; font-size: 14px; white-space: nowrap; }
+.marca .selo { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-family: var(--serif); font-size: 15px; color: var(--cream); background: var(--sage-deep); box-shadow: 0 0 0 1px var(--linha-forte), 0 0 18px rgba(117,136,106,.55); }
+.marca .x { color: var(--texto-3); font-weight: 400; }
+.nav { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.pontos { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.pontos button { width: 9px; height: 9px; padding: 0; border-radius: 50%; border: 0; background: var(--linha-forte); transition: background .3s, transform .3s; }
+.pontos button[aria-current="true"] { background: var(--amber-light); transform: scale(1.35); }
+.contador { font-family: var(--mono); font-size: 12px; color: var(--texto-2); white-space: nowrap; }
+@media (max-width: 640px) { html:not(.modo-celular) .pontos, .dica { display: none !important; } }
+.dica { position: fixed; right: clamp(16px, 4vw, 40px); bottom: calc(env(safe-area-inset-bottom, 0px) + 14px); z-index: 20; font-size: 12px; color: var(--texto-3); }
+.dica kbd { font-family: var(--mono); border: 1px solid var(--linha-forte); border-radius: 5px; padding: 1px 6px; color: var(--texto-2); }
+
+main { position: relative; z-index: 1; }
+.cena { position: relative; overflow-x: clip; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; justify-content: flex-start;
+  padding-block: clamp(70px, 9vh, 100px) clamp(36px, 6vh, 70px); padding-inline: clamp(16px, 4.5vw, 64px); }
+.miolo { width: 100%; max-width: 1160px; margin-inline: auto; margin-block: auto; } /* centra quando cabe, sem cortar o topo quando não cabe */
+.grade { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 4vw, 64px); align-items: center; }
+.grade.inversa { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.grade > * { min-width: 0; }
+@media (max-width: 920px) { .grade, .grade.inversa { grid-template-columns: 1fr; } }
+
+.olho { font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--sage-luz); margin: 0 0 14px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; text-wrap: balance; margin: 0; }
+h2 { font-size: clamp(28px, 3.5vw, 48px); line-height: 1.05; letter-spacing: -.01em; margin-bottom: 16px; }
+h3 { font-size: clamp(18px, 1.7vw, 23px); line-height: 1.15; margin-bottom: 8px; }
+.lead { font-size: clamp(15px, 1.2vw, 17.5px); color: var(--texto-2); max-width: 52ch; margin: 0 0 18px; }
+.lead strong, .corpo strong { color: var(--texto); font-weight: 650; }
+.corpo { color: var(--texto-2); max-width: 60ch; margin: 0 0 12px; }
+.fonte { font-size: 12px; color: var(--texto-3); margin-top: 14px; max-width: 70ch; }
+
+
+.painel { background: rgba(241,239,231,.035); border: 1px solid var(--linha); border-radius: 22px; padding: clamp(16px, 2vw, 24px); }
+.pilula { border: 0; border-radius: 999px; padding: 11px 20px; font-weight: 700; font-size: 14px; background: var(--sage-deep); color: var(--cream); transition: transform .15s, box-shadow .3s, background .3s; box-shadow: 0 0 0 1px rgba(169,187,156,.25); }
+.pilula:hover { box-shadow: 0 0 0 1px rgba(169,187,156,.6), 0 0 24px rgba(117,136,106,.45); }
+.pilula:active { transform: scale(.97); }
+.pilula.clara { background: var(--cream); color: var(--ink); box-shadow: none; }
+.pilula.contorno { background: transparent; color: var(--texto); box-shadow: inset 0 0 0 1px var(--linha-forte); }
+.pilula.contorno[aria-pressed="true"] { background: var(--cream); color: var(--ink); }
+.pilula:disabled { opacity: .4; cursor: default; box-shadow: none; }
+.fila { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+/* entrada em cascata (o conteúdo fica visível em repouso; a animação só acontece ao chegar na cena) */
+.cena.ativa .sobe { animation: sobe .7s cubic-bezier(.2,.7,.2,1) both; }
+.cena.ativa .sobe:nth-child(2) { animation-delay: .08s; } .cena.ativa .sobe:nth-child(3) { animation-delay: .16s; }
+.cena.ativa .sobe:nth-child(4) { animation-delay: .24s; } .cena.ativa .sobe:nth-child(5) { animation-delay: .32s; }
+@keyframes sobe { from { transform: translateY(14px); } to { transform: none; } } /* só movimento: o texto nunca fica apagado se a animação travar */
+@keyframes respira { 0%,100% { opacity: .55; transform: scale(.97); } 50% { opacity: 1; transform: scale(1.04); } }
+@keyframes brilha { 0%,100% { box-shadow: 0 0 0 0 rgba(185,138,68,0), 0 1px 6px rgba(35,38,32,.04); } 50% { box-shadow: 0 0 0 8px rgba(185,138,68,.12), 0 1px 6px rgba(35,38,32,.04); } }
+
+/* ===================== 1. abertura */
+.abertura { text-align: left; }
+.abertura .halo { position: absolute; width: min(70vw, 760px); aspect-ratio: 1; right: -10vw; top: 8vh; border-radius: 50%;
+  background: radial-gradient(circle at 50% 45%, rgba(185,138,68,.20), rgba(117,136,106,.12) 45%, transparent 70%); animation: respira 5s ease-in-out infinite; pointer-events: none; }
+.abertura h1 { font-size: clamp(34px, 5vw, 74px); line-height: .98; letter-spacing: -.02em; margin-bottom: 26px; }
+.abertura h1 .luz { color: var(--sage-luz); text-shadow: 0 0 40px rgba(169,187,156,.45); }
+.vivo { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 34px; max-width: 980px; }
+@media (max-width: 760px) { .vivo { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.vivo .item { border-top: 1px solid var(--linha-forte); padding-top: 12px; }
+.vivo .valor { font-size: clamp(26px, 2.8vw, 38px); font-weight: 800; letter-spacing: -.02em; line-height: 1; font-variant-numeric: tabular-nums; }
+.vivo .rotulo { font-size: 13px; color: var(--texto-2); margin-top: 6px; }
+
+/* ===================== 3. celular (as telas do app, no creme oficial) */
+.palco-celular { display: grid; place-items: center; position: relative; }
+.palco-celular::before { content: ''; position: absolute; width: 120%; max-width: 620px; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(117,136,106,.26), transparent 62%); animation: respira 5s ease-in-out infinite; }
+.celular { position: relative; width: min(305px, 100%); height: 620px; background: var(--cream); color: var(--ink); border-radius: 48px; overflow: hidden;
+  box-shadow: 0 40px 90px -30px rgba(0,0,0,.8), 0 0 0 10px #0d0f0a, 0 0 0 11px rgba(241,239,231,.12); display: flex; flex-direction: column; padding: 18px 18px 0; }
+.celular .notch { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); width: 92px; height: 25px; background: #0d0f0a; border-radius: 14px; z-index: 5; }
+.celular .status { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--ink-soft); padding: 0 6px 8px; }
+.tela { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+.tela[hidden] { display: none !important; }
+.tela .eyebrow { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--sage); font-weight: 700; }
+.tela .nome { font-family: var(--serif); font-size: 23px; margin: 0 0 12px; color: var(--ink); }
+.tela .rot { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-soft); font-weight: 700; margin-bottom: 4px; }
+.tela .grana { font-size: 34px; font-weight: 800; letter-spacing: -.02em; color: var(--sage-deep); line-height: 1; font-variant-numeric: tabular-nums; }
+.tela .sub { font-size: 12.5px; color: var(--ink-soft); margin-top: 6px; }
+.cartao { background: var(--white); border-radius: 20px; padding: 14px 16px; display: flex; align-items: center; gap: 12px; margin-top: 10px; border: 0; width: 100%; text-align: left; color: var(--ink); }
+.cartao.urgente { animation: brilha 3.2s ease-in-out infinite; }
+.cartao .ic { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; font-weight: 800; }
+.cartao .ic.sage { background: var(--sage-tint); color: var(--sage-deep); } .cartao .ic.amber { background: var(--amber-tint); color: var(--amber-deep); } .cartao .ic.steel { background: var(--steel-tint); color: var(--steel-deep); }
+.cartao .ce { font-size: 10px; text-transform: uppercase; letter-spacing: .06em; font-weight: 800; }
+.cartao .ct { font-size: 13px; font-weight: 600; line-height: 1.3; }
+.cartao .cv { margin-left: auto; font-weight: 800; font-variant-numeric: tabular-nums; font-size: 14px; white-space: nowrap; }
+.botao-app { border: 0; border-radius: 999px; background: var(--sage-deep); color: var(--cream); font-weight: 700; padding: 14px 18px; width: 100%; font-size: 15px; }
+.botao-app.claro { background: var(--white); color: var(--ink); box-shadow: inset 0 0 0 1px #E5E2D5; }
+.voltar-app { background: none; border: 0; color: var(--ink-soft); font-size: 13px; padding: 4px 0; text-align: left; }
+.lista-app { list-style: none; margin: 8px 0 0; padding: 0; }
+.lista-app button { width: 100%; background: none; border: 0; border-bottom: 1px solid #E5E2D5; padding: 13px 2px; display: flex; align-items: center; gap: 12px; text-align: left; color: var(--ink); }
+.lista-app .ic { width: 34px; height: 34px; border-radius: 50%; background: var(--steel-tint); color: var(--steel-deep); display: grid; place-items: center; font-weight: 800; font-size: 13px; flex-shrink: 0; }
+.lista-app .t1 { font-weight: 650; font-size: 14px; } .lista-app .t2 { font-size: 12px; color: var(--ink-soft); }
+.visor { font-size: 40px; font-weight: 800; color: var(--sage-deep); text-align: center; margin: 18px 0 4px; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.habito { text-align: center; font-size: 12px; color: var(--ink-soft); margin-bottom: 10px; }
+.teclado { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: auto; margin-bottom: 10px; }
+.teclado button { border: 0; background: var(--fill); border-radius: 14px; padding: 10px 0; font-size: 18px; font-weight: 600; color: var(--ink); }
+.revisao { background: var(--white); border-radius: 18px; padding: 12px 14px; margin-top: 10px; font-size: 13px; }
+.revisao .linha { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px solid #F0EDE3; }
+.revisao .linha:last-child { border-bottom: 0; }
+.revisao .k { color: var(--ink-soft); } .revisao .v { font-weight: 650; text-align: right; }
+.desc-nota { font-size: 12px; color: var(--ink); background: var(--sage-tint); border-radius: 12px; padding: 10px 12px; margin-top: 8px; line-height: 1.4; }
+.desc-nota b { color: var(--sage-deep); }
+.folha { position: absolute; left: 0; right: 0; bottom: 0; background: var(--white); border-radius: 28px 28px 0 0; padding: 22px 20px 26px; box-shadow: 0 -20px 50px rgba(35,38,32,.18); transform: translateY(105%); transition: transform .5s cubic-bezier(.2,.8,.2,1); z-index: 6; }
+.folha.aberta { transform: none; }
+.folha .selo-ok { width: 54px; height: 54px; border-radius: 50%; background: var(--sage-tint); color: var(--sage-deep); display: grid; place-items: center; font-size: 26px; margin: 0 auto 10px; box-shadow: 0 0 0 0 rgba(117,136,106,.4); animation: respira 3s ease-in-out infinite; }
+.folha h4 { font-family: var(--serif); font-size: 22px; font-weight: 500; text-align: center; margin: 0 0 4px; }
+.folha p { text-align: center; color: var(--ink-soft); font-size: 13px; margin: 0 0 14px; }
+
+/* ===================== 4. conversa */
+.conversa { background: #0E120C; border: 1px solid var(--linha); border-radius: 26px; overflow: hidden; display: flex; flex-direction: column; height: min(560px, 72vh); min-height: 420px; }
+.conversa .cab { display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: #1B2218; border-bottom: 1px solid var(--linha); }
+.conversa .cab .av { width: 36px; height: 36px; border-radius: 50%; background: var(--sage-deep); display: grid; place-items: center; font-family: var(--serif); color: var(--cream); }
+.conversa .cab .n { font-weight: 700; font-size: 14px; } .conversa .cab .s { font-size: 12px; color: var(--texto-3); }
+.fio { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 8px; background:
+  radial-gradient(circle at 20% 10%, rgba(117,136,106,.08), transparent 40%), radial-gradient(circle at 80% 90%, rgba(185,138,68,.06), transparent 40%), #0E120C; }
+.msg { max-width: 82%; padding: 9px 12px 7px; border-radius: 14px; font-size: 14px; line-height: 1.4; position: relative; animation: sobe .35s ease both; overflow-wrap: anywhere; }
+.msg.eu { align-self: flex-end; background: #2F4A2C; border-bottom-right-radius: 4px; }
+.msg.sava { align-self: flex-start; background: #20261D; border-bottom-left-radius: 4px; }
+.msg .h { display: block; text-align: right; font-size: 10.5px; color: var(--texto-3); margin-top: 3px; }
+.msg mark { background: rgba(227,198,146,.25); color: var(--amber-luz); border-radius: 4px; padding: 0 2px; }
+.msg .botoes { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.msg .botoes button { background: rgba(241,239,231,.06); border: 1px solid var(--linha-forte); color: var(--sage-luz); border-radius: 10px; padding: 8px; font-weight: 650; font-size: 13.5px; }
+.msg .botoes button:disabled { opacity: .45; cursor: default; }
+.proposta { background: rgba(241,239,231,.05); border-radius: 10px; padding: 8px 10px; margin-top: 6px; font-size: 13px; }
+.proposta .l { display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; } .proposta .k { color: var(--texto-3); } .proposta .v { font-weight: 650; text-align: right; }
+.doc { display: flex; align-items: center; gap: 10px; background: rgba(241,239,231,.06); border-radius: 10px; padding: 8px 10px; margin-top: 6px; font-size: 13px; }
+.doc .pdf { font-family: var(--mono); font-size: 10px; background: var(--rose-deep); color: var(--rose-tint); padding: 3px 5px; border-radius: 4px; flex-shrink: 0; }
+.separador { align-self: center; font-size: 11.5px; color: var(--texto-3); background: rgba(241,239,231,.05); border-radius: 8px; padding: 3px 10px; margin: 6px 0; }
+.digitando { align-self: flex-start; background: #20261D; border-radius: 14px; padding: 10px 14px; display: inline-flex; gap: 4px; }
+.digitando i { width: 6px; height: 6px; border-radius: 50%; background: var(--texto-3); animation: pula 1s infinite; }
+.digitando i:nth-child(2) { animation-delay: .15s; } .digitando i:nth-child(3) { animation-delay: .3s; }
+@keyframes pula { 0%,60%,100% { transform: none; opacity: .5; } 30% { transform: translateY(-4px); opacity: 1; } }
+.compor { display: flex; gap: 8px; padding: 10px; background: #1B2218; border-top: 1px solid var(--linha); }
+.compor input { flex: 1; min-width: 0; background: #0E120C; border: 1px solid var(--linha-forte); border-radius: 999px; padding: 10px 14px; font-size: 14px; }
+.compor button { border: 0; border-radius: 999px; background: var(--sage); color: var(--ink); font-weight: 800; padding: 0 16px; }
+.leitura { display: grid; gap: 8px; }
+.leitura .vazio { color: var(--texto-3); font-size: 14px; }
+.trecho { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 10px; background: rgba(241,239,231,.04); border: 1px solid var(--linha); border-radius: 12px; padding: 10px 12px; animation: sobe .4s ease both; }
+.trecho .de { font-family: var(--mono); font-size: 13px; color: var(--amber-luz); overflow-wrap: anywhere; }
+.trecho .seta { color: var(--texto-3); } .trecho .para { font-weight: 700; font-size: 14px; text-align: right; overflow-wrap: anywhere; }
+.trecho .tipo { grid-column: 1 / -1; font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--texto-3); }
+
+/* ===================== capa e empresa */
+.abertura h1 .vezes { color: var(--texto-3); font-weight: 400; }
+.capa-frase { font-family: var(--serif); font-size: clamp(19px, 1.9vw, 26px); color: var(--sage-luz); margin-top: 26px; text-shadow: 0 0 30px rgba(169,187,156,.35); }
+.lema { font-family: var(--serif); font-size: clamp(18px, 1.8vw, 24px); line-height: 1.25; color: var(--cream); border-left: 3px solid var(--amber); margin: 22px 0 0; padding: 4px 0 4px 18px; }
+.socios { display: grid; gap: 10px; margin-bottom: 16px; }
+.socio { display: flex; gap: 12px; align-items: center; }
+.socio .ini { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--sage-deep); color: var(--cream); font-family: var(--serif); font-size: 16px; box-shadow: 0 0 0 1px rgba(169,187,156,.35), 0 0 20px rgba(117,136,106,.35); flex-shrink: 0; }
+.socio small { color: var(--texto-3); }
+.fatos-empresa { display: grid; gap: 2px; }
+.fatos-empresa div { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 12px; padding: 9px 0; border-top: 1px solid var(--linha); font-size: 14px; }
+.fatos-empresa .k { color: var(--texto-3); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; font-weight: 700; padding-top: 2px; }
+@media (max-width: 520px) { .fatos-empresa div { grid-template-columns: 1fr; gap: 2px; } }
+.marcos-res { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 26px; }
+@media (max-width: 860px) { .marcos-res { grid-template-columns: 1fr; } }
+.marcos-res div { border: 1px solid var(--linha); border-radius: 14px; padding: 14px 16px; display: grid; gap: 4px; background: rgba(241,239,231,.03); }
+.marcos-res b { color: var(--cream); font-size: 15px; } .marcos-res span { color: var(--texto-2); font-size: 13.5px; }
+.marcos-res .quente { border-color: rgba(227,198,146,.5); background: rgba(185,138,68,.10); box-shadow: 0 0 26px rgba(185,138,68,.18); }
+.principios { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 22px; }
+@media (max-width: 1000px) { .principios { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .principios { grid-template-columns: 1fr; } }
+.pr { border: 1px solid var(--linha); border-radius: 16px; padding: 16px; background: rgba(241,239,231,.03); display: grid; gap: 8px; align-content: start; }
+.pr b { font-family: var(--serif); font-weight: 500; font-size: 17.5px; color: var(--cream); line-height: 1.2; }
+.pr span { font-size: 14px; color: var(--texto-2); }
+
+/* ===================== pedido por e-mail */
+.etapas-email { list-style: none; padding: 0; margin: 0 0 14px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; counter-reset: et; }
+@media (max-width: 760px) { .etapas-email { grid-template-columns: 1fr 1fr; } }
+.etapas-email li { counter-increment: et; font-size: 13px; color: var(--texto-3); border: 1px solid var(--linha); border-radius: 12px; padding: 9px 12px; transition: all .4s; }
+.etapas-email li::before { content: counter(et) '  '; font-family: var(--mono); color: var(--texto-3); }
+.etapas-email li.feita { color: var(--texto-2); border-color: rgba(169,187,156,.35); }
+.etapas-email li.agora { color: var(--cream); border-color: var(--amber-light); background: rgba(185,138,68,.12); box-shadow: 0 0 22px rgba(185,138,68,.25); }
+.etapas-email li.agora::before, .etapas-email li.feita::before { color: var(--amber-luz); }
+.palco-email { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, .85fr); gap: 14px; align-items: start; }
+@media (max-width: 1000px) { .palco-email { grid-template-columns: 1fr; } }
+.janela-email { background: var(--cream); color: var(--ink); border-radius: 16px; overflow: hidden; box-shadow: 0 30px 70px -30px rgba(0,0,0,.8); min-height: 300px; }
+.je-cab { display: flex; align-items: center; gap: 6px; padding: 10px 12px; background: var(--cream-deep); }
+.je-cab .bolinha { width: 10px; height: 10px; border-radius: 50%; background: #CFC9B8; }
+.je-tit { margin-left: 8px; font-size: 12.5px; font-weight: 700; color: var(--ink-soft); }
+.je-corpo { padding: 14px 16px; font-size: 13.5px; line-height: 1.5; }
+.je-corpo .cab-msg { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 2px 8px; font-size: 12.5px; padding-bottom: 10px; border-bottom: 1px solid var(--cream-deep); margin-bottom: 10px; }
+.je-corpo .cab-msg .k { color: var(--ink-soft); }
+.je-corpo .cab-msg .v { font-weight: 600; overflow-wrap: anywhere; }
+.je-corpo .end { font-family: var(--mono); background: var(--sage-tint); color: var(--sage-deep); padding: 2px 6px; border-radius: 6px; font-size: 12.5px; overflow-wrap: anywhere; }
+.je-corpo table { font-size: 12.5px; margin-top: 8px; }
+.je-corpo th { color: var(--ink-soft); background: none; border-bottom: 1px solid var(--cream-deep); padding: 5px 6px; font-size: 10.5px; }
+.je-corpo td { border-bottom: 1px solid var(--fill); padding: 5px 6px; white-space: normal; }
+.je-corpo tr.dela td { background: var(--amber-tint); }
+.je-corpo mark { background: var(--amber-light); color: var(--ink); border-radius: 4px; padding: 0 2px; }
+.je-corpo .enviado { margin-top: 12px; display: inline-flex; gap: 6px; align-items: center; font-size: 12.5px; font-weight: 700; color: var(--sage-deep); background: var(--sage-tint); padding: 5px 10px; border-radius: 999px; }
+.entra { animation: entraEmail .7s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes entraEmail { from { opacity: 0; transform: translateY(-24px) scale(.97); } to { opacity: 1; transform: none; } }
+.zap-mini { background: #0E120C; border: 1px solid var(--linha); border-radius: 22px; overflow: hidden; min-height: 300px; display: flex; flex-direction: column; }
+.zm-cab { display: flex; gap: 10px; align-items: center; padding: 10px 12px; background: #1B2218; border-bottom: 1px solid var(--linha); font-size: 13px; }
+.zm-cab .av { width: 30px; height: 30px; border-radius: 50%; background: var(--sage-deep); display: grid; place-items: center; font-family: var(--serif); color: var(--cream); flex-shrink: 0; }
+.zm-cab small { color: var(--texto-3); }
+.zm-fio { padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.zm-fio .msg { max-width: 100%; }
+
+/* ===================== 4b. guias unificadas */
+.guias { display: grid; gap: 8px; }
+.guia { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; padding: 11px 14px; border-radius: 14px; border: 1px solid var(--linha); background: rgba(241,239,231,.04);
+  transition: transform .7s cubic-bezier(.6,0,.2,1), opacity .6s ease; }
+.guia .g-n { font-weight: 700; font-size: 14.5px; } .guia .g-o { font-size: 12px; color: var(--texto-3); grid-column: 1; }
+.guia .g-v { font-weight: 800; font-variant-numeric: tabular-nums; grid-row: 1 / span 2; grid-column: 2; text-align: right; }
+.guia.zero .g-v { color: var(--texto-3); font-weight: 600; }
+.guia.zero .g-o { color: var(--sage-luz); }
+.guia.junta { opacity: 0; }
+.unica { margin-top: 12px; border-radius: 18px; padding: 18px; text-align: center; background: linear-gradient(135deg, rgba(117,136,106,.35), rgba(51,61,43,.6)); border: 1px solid rgba(169,187,156,.55);
+  box-shadow: 0 0 40px rgba(117,136,106,.35); animation: sobe .6s cubic-bezier(.2,.7,.2,1) both; }
+.unica .u-rot { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #CFE0C2; font-weight: 700; }
+.unica .u-valor { font-size: clamp(32px, 4vw, 48px); font-weight: 800; letter-spacing: -.02em; color: var(--cream); margin: 6px 0; }
+.unica .u-sub { font-size: 13px; color: var(--texto-2); max-width: 46ch; margin: 0 auto; }
+
+/* ===================== 5. mesa do mês */
+.tabela-wrap { overflow-x: auto; border-radius: 16px; border: 1px solid var(--linha); }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+th { text-align: left; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--texto-3); font-weight: 700; padding: 12px 14px; border-bottom: 1px solid var(--linha); white-space: nowrap; background: rgba(241,239,231,.03); }
+td { padding: 10px 13px; border-bottom: 1px solid var(--linha); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; }
+.sit { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+.sit.ok { color: #CFE0C2; background: rgba(117,136,106,.2); } .sit.alerta { color: var(--amber-luz); background: rgba(185,138,68,.2); } .sit.feito { color: var(--cream); background: var(--sage-deep); }
+.mini { border: 0; border-radius: 999px; padding: 6px 13px; font-weight: 700; font-size: 12.5px; background: var(--sage-deep); color: var(--cream); }
+.mini.contorno { background: transparent; box-shadow: inset 0 0 0 1px var(--linha-forte); color: var(--texto); }
+.mini:disabled { opacity: .35; cursor: default; }
+.auditoria { font-family: var(--mono); font-size: 12px; color: var(--texto-2); display: grid; gap: 6px; max-height: 150px; overflow-y: auto; }
+.auditoria div { animation: sobe .35s ease both; }
+.auditoria .vazio { color: var(--texto-3); font-family: var(--sans); }
+.chamada { max-width: 760px; margin: 0 0 18px; padding: 12px 16px; border-radius: 14px; border: 1px solid rgba(227,198,146,.4); border-left: 3px solid var(--amber-light); background: rgba(185,138,68,.1); font-size: clamp(15px, 1.2vw, 17px); color: var(--texto-2); }
+.chamada strong { color: var(--amber-luz); font-weight: 700; }
+
+/* ===================== 10. prova dos casos */
+.calc { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 520px) { .calc { grid-template-columns: 1fr; } }
+.campo label { display: block; font-size: 12px; color: var(--texto-2); margin-bottom: 4px; }
+.campo input { width: 100%; background: rgba(241,239,231,.05); border: 1px solid var(--linha-forte); border-radius: 12px; padding: 10px 12px; font-variant-numeric: tabular-nums; font-size: 15px; }
+.memoria { display: grid; gap: 6px; margin-top: 14px; counter-reset: passo; }
+.passo { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 10px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--linha); font-size: 14px; }
+.passo::before { counter-increment: passo; content: counter(passo); font-family: var(--mono); font-size: 12px; color: var(--sage-luz); }
+.passo .q { color: var(--texto-2); } .passo .q small { display: block; color: var(--texto-3); font-size: 11.5px; }
+.passo .r { font-weight: 800; font-variant-numeric: tabular-nums; text-align: right; }
+.passo.final { border-bottom: 0; } .passo.final .r { font-size: 24px; color: var(--cream); }
+.assinatura { font-family: var(--mono); font-size: 12px; color: var(--texto-3); margin-top: 10px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.assinatura b { color: var(--sage-luz); font-weight: 600; }
+.execucoes { display: flex; gap: 6px; flex-wrap: wrap; }
+.execucoes span { font-family: var(--mono); font-size: 11px; padding: 3px 8px; border-radius: 999px; background: rgba(117,136,106,.18); color: #CFE0C2; animation: sobe .3s ease both; }
+
+/* ===================== 13. volume */
+.grafico { width: 100%; height: auto; display: block; }
+.grafico text { fill: var(--texto-2); font-family: var(--sans); font-size: 12px; }
+.grafico .val { fill: var(--cream); font-weight: 800; font-size: 14px; }
+.grafico rect.b { fill: url(#gradBarra); transform-box: fill-box; transform-origin: 50% 100%; }
+.grafico line { stroke: var(--linha); }
+.casos-data { display: grid; gap: 8px; }
+.cd { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--linha); font-size: 14px; }
+.cd .q { font-family: var(--mono); font-size: 12.5px; color: var(--amber-luz); } .cd .o { color: var(--texto-2); } .cd .o b { color: var(--texto); }
+.quinze { font-size: clamp(60px, 8.4vw, 116px); font-weight: 800; line-height: .9; letter-spacing: -.04em; color: var(--cream); font-variant-numeric: tabular-nums; text-shadow: 0 0 60px rgba(169,187,156,.3); }
+
+/* ===================== 14. próximos passos */
+.check { display: grid; gap: 10px; max-width: 760px; }
+.check label { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border: 1px solid var(--linha); border-radius: 14px; background: rgba(241,239,231,.03); cursor: pointer; }
+.check input { width: 20px; height: 20px; accent-color: var(--sage); margin-top: 2px; flex-shrink: 0; }
+.check label:has(input:checked) { border-color: rgba(169,187,156,.5); background: rgba(117,136,106,.12); }
+.fecho-frase { font-family: var(--serif); font-size: clamp(26px, 3.6vw, 50px); line-height: 1.05; margin-top: 34px; }
+.fecho-frase .luz { color: var(--sage-luz); text-shadow: 0 0 40px rgba(169,187,156,.4); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ===================== upgrade: o jeito tradicional e o da SAVA, lado a lado */
+.versus { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin: 4px 0 18px; max-width: 640px; }
+@media (max-width: 560px) { .versus { grid-template-columns: 1fr; } }
+.vs { border-radius: 14px; padding: 12px 14px; font-size: 13.5px; line-height: 1.45; }
+.vs .vs-rot { display: block; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; margin-bottom: 5px; }
+.vs.antes { border: 1px dashed var(--linha-forte); color: var(--texto-2); }
+.vs.antes .vs-rot { color: var(--texto-3); }
+.vs.depois { border: 1px solid rgba(169,187,156,.45); background: rgba(117,136,106,.13); color: var(--texto); box-shadow: 0 0 28px rgba(117,136,106,.16); }
+.vs.depois .vs-rot { color: var(--sage-luz); }
+
+/* ===================== o mês lado a lado */
+.fluxos { display: grid; gap: 6px; margin-top: 18px; }
+.fx { display: grid; grid-template-columns: 128px minmax(150px, 1fr) minmax(0, 2.7fr) 138px auto; gap: 14px; align-items: center; padding: 8px 14px;
+  border: 1px solid var(--linha); border-radius: 14px; background: rgba(241,239,231,.03); transition: border-color .5s, background .5s; }
+.fx .fx-q { font-family: var(--mono); font-size: 11.5px; color: var(--texto-3); }
+.fx .fx-n { font-weight: 700; font-size: 14.5px; color: var(--cream); }
+.fx .fx-c { font-size: 13.5px; color: var(--texto-2); }
+.fx .fx-ver { justify-self: end; white-space: nowrap; }
+.fx.sava { border-color: rgba(169,187,156,.35); background: rgba(117,136,106,.08); }
+.fx.sava .fx-c { color: var(--texto); }
+.fx.brilha { animation: brilhaFx 1s ease; }
+@keyframes brilhaFx { 0% { box-shadow: 0 0 0 0 rgba(169,187,156,0); } 35% { box-shadow: 0 0 0 1px rgba(169,187,156,.65), 0 0 28px rgba(117,136,106,.5); } 100% { box-shadow: 0 0 0 0 rgba(169,187,156,0); } }
+.quem { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+.quem.voce { color: var(--amber-luz); background: rgba(185,138,68,.2); }
+.quem.escr { color: var(--steel-luz); background: rgba(110,130,145,.22); }
+.quem.sava { color: var(--cream); background: var(--sage-deep); box-shadow: 0 0 0 1px rgba(169,187,156,.4), 0 0 16px rgba(117,136,106,.45); }
+.quem.toque { color: var(--texto); box-shadow: inset 0 0 0 1px var(--linha-forte); }
+@media (max-width: 1000px) {
+  .fx { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "n w" "c c" "q v"; gap: 6px 12px; }
+  .fx .fx-n { grid-area: n; } .fx .fx-w { grid-area: w; } .fx .fx-c { grid-area: c; } .fx .fx-q { grid-area: q; } .fx .fx-ver { grid-area: v; }
+}
+.resumo-mes { margin: 16px 0 0; font-size: clamp(15px, 1.2vw, 17px); color: var(--texto-2); max-width: 86ch; min-height: 3em; }
+.resumo-mes strong { color: var(--cream); font-weight: 700; }
+
+/* ===================== o prazo do hospital */
+.regra-pag { background: var(--cream); color: var(--ink); border-radius: 20px; padding: 14px 16px; display: grid; gap: 2px; }
+.regra-pag .rp-t { font-weight: 700; font-size: 14px; display: flex; gap: 10px; align-items: center; margin-bottom: 4px; }
+.regra-pag .rp-ic { width: 32px; height: 32px; border-radius: 50%; background: var(--steel-tint); color: var(--steel-deep); display: grid; place-items: center; font-weight: 800; font-size: 12.5px; }
+.regra-pag .linha { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-top: 1px solid var(--cream-deep); font-size: 13px; }
+.regra-pag .k { color: var(--ink-soft); } .regra-pag .v { font-weight: 650; text-align: right; }
+.prazo-ctl { display: grid; gap: 8px; margin-top: 16px; }
+.prazo-ctl label { display: flex; justify-content: space-between; font-size: 14px; color: var(--texto-2); }
+.prazo-ctl label b { color: var(--cream); font-size: 18px; }
+.prazo-ctl input[type="range"] { width: 100%; accent-color: var(--amber); }
+.regua { position: relative; height: 112px; margin: 18px 0 4px; }
+.regua .trilho { position: absolute; left: 0; right: 0; top: 46px; height: 8px; border-radius: 999px; background: rgba(241,239,231,.08); }
+.regua .div-mes { position: absolute; top: 38px; width: 1px; height: 24px; background: var(--linha-forte); }
+.regua .rot-mes { position: absolute; top: 92px; font-size: 10.5px; color: var(--texto-3); letter-spacing: .12em; text-transform: uppercase; font-weight: 700; }
+.regua .espera { position: absolute; top: 46px; height: 8px; border-radius: 999px; background: linear-gradient(90deg, rgba(117,136,106,.95), rgba(169,187,156,.75));
+  box-shadow: 0 0 18px rgba(117,136,106,.5); transition: left .55s cubic-bezier(.2,.8,.2,1), width .55s cubic-bezier(.2,.8,.2,1); }
+.regua .espera.tarde { background: linear-gradient(90deg, rgba(185,138,68,.95), rgba(227,198,146,.7)); box-shadow: 0 0 18px rgba(185,138,68,.5); }
+.marco { position: absolute; transform: translateX(-50%); display: grid; justify-items: center; font-size: 11px; line-height: 1.2; white-space: nowrap; text-align: center; transition: left .55s cubic-bezier(.2,.8,.2,1); }
+.marco i { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--palco); }
+.marco.cima { top: 4px; } .marco.cima i { margin-top: 6px; order: 2; }
+.marco.baixo { top: 44px; } .marco.baixo i { margin-bottom: 4px; }
+.marco .mr { color: var(--texto-3); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; }
+.marco .md { font-family: var(--mono); color: var(--texto-2); }
+.marco.nota i { background: var(--cream); } .marco.nota .md { color: var(--cream); font-weight: 700; }
+.marco.dinheiro i { background: var(--sage-luz); box-shadow: 0 0 12px rgba(169,187,156,.8); } .marco.dinheiro .md { color: var(--sage-luz); font-weight: 700; }
+.marco.prazo i { background: var(--texto-2); }
+.marco.aviso i { background: var(--amber-light); box-shadow: 0 0 12px rgba(227,198,146,.8); } .marco.aviso .md { color: var(--amber-luz); }
+.prazo-saida { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin-top: 8px; }
+.prazo-saida .pz-n { font-size: clamp(40px, 5vw, 64px); font-weight: 800; letter-spacing: -.03em; line-height: 1; color: var(--cream); font-variant-numeric: tabular-nums; }
+.prazo-saida .pz-n.tarde { color: var(--amber-luz); text-shadow: 0 0 40px rgba(185,138,68,.4); }
+.prazo-saida .pz-n.cedo { color: var(--sage-luz); text-shadow: 0 0 40px rgba(169,187,156,.35); }
+.prazo-saida .pz-t { color: var(--texto-2); font-size: 15px; }
+.prazo-frase { color: var(--texto); font-size: 15px; margin: 6px 0 0; }
+@media (max-width: 600px) { .marco.aviso .mr, .marco.aviso .md { display: none; } .marco .mr { font-size: 9px; } .marco { font-size: 10px; } }
+
+/* ===================== bastidores */
+.lema.curto { max-width: 60ch; }
+
+/* ===================== 2027 */
+.casos-data .cd { grid-template-columns: 138px minmax(0, 1fr); }
+@media (max-width: 520px) { .casos-data .cd { grid-template-columns: 1fr; gap: 2px; } }
+.cd.agora { border-bottom-color: rgba(227,198,146,.5); }
+.cd.agora .q { color: var(--cream); font-weight: 700; }
+
+/* ===================== o comparador (cálculo idêntico ao comparador.html; só a pele mudou) */
+#comparador { --c-irpj: #8FB0D6; --c-csll: #557EA8; --c-pc: #E3C692; --c-cbs: #A9BB9C; --c-ibs: #6E8F62; --c-iss: #D98E5F; --c-cpp: #B49AC8;
+  --line: rgba(241,239,231,.13); --quiet: #AEB1A2; --ink: #F1EFE7; }
+.comp-controles { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(18px, 3vw, 40px); align-items: start; margin-top: 6px; }
+@media (max-width: 920px) { .comp-controles { grid-template-columns: 1fr; } }
+.cc-rot { display: block; font-size: 12.5px; color: var(--texto-2); margin-bottom: 6px; }
+.cc-valor { font-size: clamp(34px, 4vw, 54px); font-weight: 800; letter-spacing: -.03em; color: var(--cream); line-height: 1; margin: 2px 0 14px; font-variant-numeric: tabular-nums; text-shadow: 0 0 44px rgba(185,138,68,.3); }
+.cc-valor small { font-size: .36em; font-weight: 600; color: var(--texto-3); letter-spacing: 0; }
+#rev { width: 100%; accent-color: var(--amber); }
+.cc-grade { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; }
+@media (max-width: 560px) { .cc-grade { grid-template-columns: 1fr; } }
+.cc-grade input[type="number"] { width: 100%; background: rgba(241,239,231,.05); border: 1px solid var(--linha-forte); border-radius: 12px; padding: 9px 12px; font-variant-numeric: tabular-nums; font-size: 15px; }
+.cc-grade input:disabled { opacity: .4; }
+.cc-check { display: flex; gap: 8px; align-items: center; font-size: 12.5px; color: var(--texto-2); margin-bottom: 6px; cursor: pointer; }
+.cc-check input { width: 16px; height: 16px; accent-color: var(--sage); margin: 0; }
+.cc-nota { font-size: 12px; color: var(--texto-3); margin-top: 5px; }
+.seg { display: flex; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--linha-forte); overflow: hidden; }
+.seg button { flex: 1; border: 0; background: transparent; color: var(--texto-2); padding: 9px 10px; font-size: 13px; font-weight: 650; transition: background .25s, color .25s; }
+.seg button[aria-pressed="true"] { background: var(--cream); color: #23261F; }
+.hide { display: none !important; }
+.comp-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 16px 0 14px; }
+@media (max-width: 860px) { .comp-cards { grid-template-columns: 1fr; } }
+.reg { position: relative; border: 1px solid var(--linha-forte); border-radius: 20px; padding: 16px 18px; background: rgba(241,239,231,.035); transition: border-color .4s, background .4s, box-shadow .4s; }
+.reg h3 { font-size: clamp(18px, 1.6vw, 22px); margin: 0 0 2px; color: var(--cream); }
+.reg .tag { color: var(--texto-3); font-size: 12.5px; margin-bottom: 10px; }
+.reg .v { font-size: clamp(26px, 2.6vw, 34px); font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; color: var(--cream); line-height: 1.1; }
+.reg .p { color: var(--texto-2); font-size: 13px; }
+.reg.best { border-color: rgba(227,198,146,.6); background: rgba(185,138,68,.10); box-shadow: 0 0 34px rgba(185,138,68,.2); }
+.reg.best::after { content: "menor carga"; position: absolute; top: 14px; right: 16px; font-size: 11.5px; font-weight: 700; background: rgba(185,138,68,.25); color: var(--amber-luz); padding: 2px 10px; border-radius: 999px; }
+.reg.off { opacity: .45; }
+#fatorR { max-width: none; }
+.comp-bloco { margin-top: 14px; }
+.comp-bloco > .olho { margin-bottom: 10px; }
+.brow { display: grid; grid-template-columns: 150px minmax(0, 1fr) 120px; gap: 12px; align-items: center; margin: 10px 0; }
+.brow .name { font-size: 14px; font-weight: 650; }
+.bar { display: flex; height: 28px; border-radius: 8px; overflow: hidden; background: rgba(241,239,231,.05); }
+.bar span { display: block; height: 100%; }
+.bar span + span { box-shadow: inset 2px 0 0 rgba(19,22,15,.9); }
+.brow .tot { text-align: right; font-weight: 800; font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { .brow { grid-template-columns: 1fr; gap: 4px; } .brow .tot { text-align: left; } }
+.legenda { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; font-size: 12.5px; color: var(--texto-2); }
+.legenda i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.comp-tab th { text-transform: none; letter-spacing: 0; font-size: 12.5px; font-weight: 650; color: var(--texto-2); text-align: right; }
+.comp-tab td { text-align: right; font-variant-numeric: tabular-nums; }
+.comp-tab th:first-child, .comp-tab td:first-child { text-align: left; white-space: normal; min-width: 220px; color: var(--texto-2); }
+@media (max-width: 640px) { .comp-tab th:first-child, .comp-tab td:first-child { min-width: 150px; } }
+.comp-tab tr.sep td { border-top: 1px solid var(--linha-forte); font-weight: 750; color: var(--cream); }
+.comp-svg { width: 100%; height: auto; display: block; }
+.comp-svg text { font-family: var(--sans); }
+.comp-graficos { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 14px; }
+.comp-graficos .comp-svg { max-width: 980px; margin-inline: auto; }
+.premissas { margin-top: 14px; }
+.premissas summary { cursor: pointer; font-weight: 700; font-size: 14px; color: var(--texto); }
+.premissas[open] summary { margin-bottom: 12px; }
+.premissas .base li { line-height: 1.5; }
+
+/* ===================== CELULAR (html.modo-celular)
+   Uma cena por tela, passando de lado (carrossel com encaixe); a cena que não cabe rola em pé por dentro.
+   Em cima: a marca, o contador e a barra de progresso (um traço por cena, tocável). Embaixo: voltar e "Próximo".
+   O conteúdo é o mesmo do computador; só a disposição muda. */
+.base-nav { display: none; }
+html.modo-celular { --topo-h: 78px; --base-h: 80px; }
+html.modo-celular, html.modo-celular body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+html.modo-celular body { font-size: 16px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+html.modo-celular .dica { display: none !important; }
+
+html.modo-celular main#cenas { position: fixed; inset: 0; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory;
+  overscroll-behavior: contain; scrollbar-width: none; }
+html.modo-celular main#cenas::-webkit-scrollbar { display: none; }
+html.modo-celular .cena { flex: 0 0 100%; width: 100%; height: 100%; min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior-y: contain;
+  scroll-snap-align: start; scroll-snap-stop: always;
+  padding: calc(env(safe-area-inset-top, 0px) + var(--topo-h)) max(18px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + var(--base-h) + 12px) max(18px, env(safe-area-inset-left, 0px)); }
+html.modo-celular .miolo { max-width: 560px; }
+
+/* barra de cima: marca e contador numa linha, o progresso embaixo */
+html.modo-celular .topo { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "marca contador" "pontos pontos"; align-items: center; gap: 8px 12px;
+  padding: calc(env(safe-area-inset-top, 0px) + 10px) max(18px, env(safe-area-inset-right, 0px)) 14px max(18px, env(safe-area-inset-left, 0px));
+  background: linear-gradient(var(--palco) 72%, rgba(19,22,15,0)); }
+html.modo-celular .nav { display: contents; }
+html.modo-celular .marca { grid-area: marca; min-width: 0; gap: 8px; font-size: 13px; }
+html.modo-celular .marca > span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+html.modo-celular .marca .selo { width: 24px; height: 24px; font-size: 14px; flex-shrink: 0; }
+html.modo-celular .contador { grid-area: contador; }
+html.modo-celular .pontos { grid-area: pontos; display: flex; flex-wrap: nowrap; justify-content: stretch; gap: 5px; }
+html.modo-celular .pontos button { flex: 1 1 0; width: auto; height: 18px; border-radius: 0; background: none; transform: none; display: flex; align-items: center; }
+html.modo-celular .pontos button::before { content: ''; flex: 1; height: 3px; border-radius: 999px; background: var(--linha-forte); transition: background .3s, box-shadow .3s; }
+html.modo-celular .pontos button.visto::before { background: rgba(241,239,231,.5); }
+html.modo-celular .pontos button[aria-current="true"]::before { background: var(--amber-light); box-shadow: 0 0 10px rgba(227,198,146,.55); }
+
+/* barra de baixo: voltar e seguir, ao alcance do polegar */
+html.modo-celular .base-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 22px max(18px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 14px) max(18px, env(safe-area-inset-left, 0px));
+  background: linear-gradient(rgba(19,22,15,0), rgba(19,22,15,.94) 46%); pointer-events: none; }
+html.modo-celular .base-nav > * { pointer-events: auto; }
+html.modo-celular .nav-ant { width: 48px; height: 48px; flex-shrink: 0; border: 0; border-radius: 999px; display: grid; place-items: center; padding: 0 0 3px;
+  background: rgba(241,239,231,.06); box-shadow: inset 0 0 0 1px var(--linha-forte); color: var(--texto); font-size: 26px; line-height: 1; transition: opacity .3s; }
+html.modo-celular .nav-ant:disabled { opacity: 0; pointer-events: none; }
+html.modo-celular .nav-prox { min-height: 48px; padding: 0 24px; font-size: 15.5px; display: inline-flex; align-items: center; gap: 10px; }
+html.modo-celular .nav-prox span { font-size: 20px; line-height: 1; margin-top: -2px; }
+
+/* o texto das cenas */
+html.modo-celular .olho { font-size: 11.5px; margin-bottom: 10px; }
+html.modo-celular h2 { font-size: clamp(26px, 7.6vw, 32px); line-height: 1.1; margin-bottom: 12px; }
+html.modo-celular .lead { font-size: 16px; margin-bottom: 16px; }
+html.modo-celular .corpo { font-size: 15px; }
+html.modo-celular .versus { gap: 8px; margin: 0 0 16px; }
+html.modo-celular .vs { font-size: 14px; }
+html.modo-celular .fila { gap: 8px; }
+html.modo-celular .grade { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+
+/* capa */
+html.modo-celular .abertura h1 { font-size: clamp(36px, 11vw, 48px); line-height: 1.02; margin-bottom: 20px; }
+html.modo-celular .abertura .halo { width: 130vw; right: -55vw; top: 6vh; }
+html.modo-celular .capa-frase { font-size: 20px; margin-top: 22px; }
+
+/* o mês lado a lado: a escolha do modelo fica presa no alto enquanto a lista rola, e o resumo vem logo abaixo dela */
+html.modo-celular #mes .miolo { display: flex; flex-direction: column; }
+html.modo-celular #fluxos { order: 1; margin-top: 8px; }
+/* a faixa opaca vai de ponta a ponta da tela e prende rente à barra de cima ("top" conta a partir do fim da folga da cena) */
+html.modo-celular .modo-faixa { position: sticky; top: -22px; z-index: 3; margin: -16px -18px 0; padding: 22px 18px 14px; background: linear-gradient(var(--palco) 82%, rgba(19,22,15,0)); }
+html.modo-celular #modoMes { flex-wrap: nowrap; gap: 4px; padding: 4px; border-radius: 999px; background: var(--palco-2); box-shadow: inset 0 0 0 1px var(--linha-forte); }
+html.modo-celular #modoMes .pilula { flex: 1 1 auto; padding: 10px 12px; font-size: 13px; white-space: nowrap; }
+html.modo-celular #modoMes .pilula[aria-pressed="false"] { box-shadow: none; color: var(--texto-2); }
+@media (max-width: 350px) { html.modo-celular #modoMes { flex-wrap: wrap; border-radius: 24px; } }
+html.modo-celular .resumo-mes { margin: 2px 0 0; font-size: 15px; min-height: 6em; }
+html.modo-celular .fx { padding: 10px 12px; gap: 6px 10px; }
+html.modo-celular .fx .fx-c { font-size: 14px; }
+
+/* o pedido do hospital: os três painéis em pé; a simulação rola a cena até o painel da vez */
+html.modo-celular .trecho { grid-template-columns: auto minmax(0, 1fr); gap: 4px 10px; } /* "o que a SAVA leu": o trecho numa linha, a conversão embaixo */
+html.modo-celular .trecho .de { grid-column: 1 / -1; }
+html.modo-celular .trecho .para { text-align: left; }
+html.modo-celular .etapas-email { gap: 6px; }
+html.modo-celular .etapas-email li { font-size: 12.5px; padding: 8px 10px; }
+html.modo-celular .palco-email { gap: 12px; }
+
+/* o app: o iPhone cabe inteiro na tela */
+html.modo-celular #app .palco-celular { margin-top: 28px; }
+html.modo-celular .celular { width: min(305px, 100%); height: clamp(500px, calc(var(--area, 560px) - 24px), 600px); border-radius: 44px; } /* abaixo de 500px o "Emitir nota" da tela inicial corta: aí entra o zoom */
+
+/* o WhatsApp: título e comparação primeiro, a conversa logo depois, a explicação no fim */
+html.modo-celular #whatsapp .grade > div { display: contents; }
+html.modo-celular #whatsapp .olho { order: 1; }
+html.modo-celular #whatsapp h2 { order: 2; }
+html.modo-celular #whatsapp .versus { order: 3; }
+html.modo-celular #whatsapp .conversa { order: 4; margin: 0 0 18px; }
+html.modo-celular #whatsapp .corpo { order: 5; }
+html.modo-celular #whatsapp .painel { order: 6; }
+html.modo-celular #whatsapp .fila { order: 7; }
+html.modo-celular .conversa { height: clamp(360px, calc(var(--area, 560px) - 16px), 560px); min-height: 0; border-radius: 22px; }
+html.modo-celular .compor input { font-size: 16px; } /* abaixo de 16px o iPhone dá zoom ao tocar no campo */
+html.modo-celular .compor button { min-width: 48px; min-height: 44px; }
+
+/* as guias: a lista e o botão que a junta ficam um colado no outro */
+html.modo-celular #guias .grade > div:first-child { display: contents; }
+html.modo-celular #guias .olho { order: 1; }
+html.modo-celular #guias h2 { order: 2; }
+html.modo-celular #guias .lead { order: 3; }
+html.modo-celular #guias .versus { order: 4; }
+html.modo-celular #guias .corpo { order: 5; }
+html.modo-celular #guias .guias-painel { order: 6; margin: 4px 0 14px; }
+html.modo-celular #guias .fila { order: 7; }
+html.modo-celular #guias .fonte { order: 8; }
+
+/* celular deitado: as barras ficam baixas, numa linha só */
+@media (orientation: landscape) and (max-height: 500px) {
+  html.modo-celular { --topo-h: 50px; --base-h: 62px; }
+  html.modo-celular .topo { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "marca pontos contador"; gap: 16px; padding-top: calc(env(safe-area-inset-top, 0px) + 8px); padding-bottom: 10px; }
+  html.modo-celular .base-nav { padding-top: 14px; padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 8px); }
+  html.modo-celular .nav-ant { width: 42px; height: 42px; }
+  html.modo-celular .nav-prox { min-height: 42px; }
+}
+</style>
+</head>
+<body>
+<canvas id="fundo" aria-hidden="true"></canvas>
+
+<header class="topo">
+  <div class="marca"><span class="selo" aria-hidden="true">S</span><span>SAVA <span class="x">×</span> contabilidade tradicional</span></div>
+  <nav class="nav" aria-label="Cenas">
+    <div class="pontos" id="pontos"></div>
+    <span class="contador num" id="contador">01 / 06</span>
+  </nav>
+</header>
+<div class="dica" aria-hidden="true"><kbd>←</kbd> <kbd>→</kbd> ou <kbd>espaço</kbd> · <kbd>F</kbd> tela cheia</div>
+<nav class="base-nav" id="baseNav" aria-label="Avançar ou voltar">
+  <button class="nav-ant" id="navAnt" type="button" aria-label="Cena anterior">‹</button>
+  <button class="pilula nav-prox" id="navProx" type="button">Começar <span aria-hidden="true">›</span></button>
+</nav>
+
+<noscript><div style="position:relative; z-index:30; margin:90px auto 0; max-width:720px; padding:16px 20px; border-radius:14px; background:#F6EBD7; color:#23261F; font:15px/1.5 -apple-system, Segoe UI, Roboto, Arial, sans-serif">Esta apresentação é interativa: para ver as simulações, ligue o JavaScript do navegador.</div></noscript>
+<main id="cenas">
+
+<!-- 1 ======================================================== capa -->
+<section class="cena abertura" data-nome="Capa" id="abertura">
+  <div class="halo" aria-hidden="true"></div>
+  <div class="miolo" style="position:relative">
+    <p class="olho sobe">Para o médico PJ · novembro de 2026</p>
+    <h1 class="sobe">Contabilidade tradicional <span class="vezes">×</span><br><span class="luz">SAVA</span></h1>
+    <p class="lead sobe">O que muda no seu mês, fluxo por fluxo: da escala do hospital à guia paga.</p>
+    <p class="capa-frase sobe">Você confere as notas e paga os boletos. O resto é com a SAVA.</p>
+  </div>
+</section>
+
+<!-- 2 ======================================================== o mês lado a lado -->
+<section class="cena" data-nome="O mês lado a lado" id="mes">
+  <div class="miolo">
+    <p class="olho">O mês lado a lado</p>
+    <h2>Os fluxos são os mesmos. Muda quem faz cada um.</h2>
+    <p class="lead">Troque o modelo e veja, etapa por etapa, o que sai das suas mãos. O "ver" leva à demonstração.</p>
+    <div class="modo-faixa">
+      <div class="fila" role="group" aria-label="Modelo" id="modoMes">
+        <button class="pilula contorno" type="button" data-modo="trad" aria-pressed="true">Contabilidade tradicional</button>
+        <button class="pilula contorno" type="button" data-modo="sava" aria-pressed="false">Com a SAVA</button>
+      </div>
+    </div>
+    <div class="fluxos" id="fluxos"></div>
+    <p class="resumo-mes" id="resumoMes" aria-live="polite"></p>
+  </div>
+</section>
+
+<!-- 4 ======================================================== e-mail (o pedido do hospital) -->
+<section class="cena" data-nome="Pedido do hospital" id="email">
+  <div class="miolo">
+    <p class="olho">O pedido do hospital</p>
+    <h2>O hospital manda o pedido de nota direto para a SAVA.</h2>
+    <p class="lead">Ao contratar, você ganha um endereço de e-mail só seu e o informa ao hospital uma vez. Daí em diante, o pedido chega à SAVA, que lê, monta a nota e avisa você no WhatsApp. Nada sai sem o seu toque.</p>
+    <div class="versus">
+      <div class="vs antes"><span class="vs-rot">Na contabilidade tradicional</span>A escala chega no seu e-mail; você procura as suas linhas e repassa ao escritório.</div>
+      <div class="vs depois"><span class="vs-rot">Na SAVA</span>A SAVA separa só as suas linhas, confere o valor com a escala e manda a nota pronta para você confirmar.</div>
+    </div>
+    <div class="fila" style="margin-bottom:14px"><button class="pilula" type="button" id="btnEmail">Simular o mês</button><button class="pilula contorno" type="button" id="btnEmailReiniciar">Recomeçar</button></div>
+    <ol class="etapas-email" id="etapasEmail">
+      <li data-e="1">Você informa o endereço ao hospital</li>
+      <li data-e="2">O hospital manda o pedido</li>
+      <li data-e="3">A SAVA lê e confere</li>
+      <li data-e="4">Você confirma no WhatsApp</li>
+    </ol>
+    <div class="palco-email">
+      <div class="janela-email" id="janelaEmail" aria-live="polite">
+        <div class="je-cab"><span class="bolinha"></span><span class="bolinha"></span><span class="bolinha"></span><span class="je-tit" id="jeTitulo">Endereço da Dra. Marina</span></div>
+        <div class="je-corpo" id="jeCorpo"></div>
+      </div>
+      <div class="painel leitura-email" id="leituraEmail">
+        <p class="olho" style="margin-bottom:8px">O que a SAVA leu</p>
+        <div id="camposEmail" class="leitura"><div class="vazio">Toque em "Simular o mês".</div></div>
+      </div>
+      <div class="zap-mini" id="zapMini">
+        <div class="zm-cab"><span class="av">S</span><span><b>SAVA</b><br><small>WhatsApp da Dra. Marina</small></span></div>
+        <div class="zm-fio" id="zmFio"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 ======================================================== o app -->
+<section class="cena" data-nome="O app" id="app">
+  <div class="miolo grade">
+    <div>
+      <p class="olho">A nota pelo app</p>
+      <h2>No app, a nota já nasce preenchida.</h2>
+      <p class="lead">Escolha o hospital e o valor. A descrição vem do jeito das suas notas antigas, e o valor sugerido é o das últimas notas. Campo fiscal vazio <strong>trava</strong> a emissão; "não sei" nunca vira valor padrão.</p>
+      <div class="versus">
+        <div class="vs antes"><span class="vs-rot">Na contabilidade tradicional</span>O Emissor Nacional no computador, o certificado instalado e a descrição digitada de memória.</div>
+        <div class="vs depois"><span class="vs-rot">Na SAVA</span>Do celular, entre um plantão e outro. A nota autorizada volta pronta para mandar ao hospital.</div>
+      </div>
+      <p class="corpo">Toque no celular para simular: hospital, valor, revisão, nota autorizada.</p>
+      <div class="fila"><button class="pilula contorno" id="appReiniciar" type="button">Recomeçar a demonstração</button></div>
+    </div>
+    <div class="palco-celular">
+      <div class="celular" id="celular" aria-label="Demonstração do app da SAVA">
+        <div class="notch" aria-hidden="true"></div>
+        <div class="status" aria-hidden="true"><span>9:41</span><span>●●● ▮</span></div>
+
+        <div class="tela" data-tela="inicio">
+          <div class="eyebrow">Bom dia</div>
+          <p class="nome">Dra. Marina</p>
+          <div class="rot">Faturado em outubro</div>
+          <div class="grana" id="appFaturado">R$ 3.100</div>
+          <div class="sub" id="appFaturadoSub">1 nota · 1 pagador</div>
+          <button class="cartao" type="button" id="appGuia"><span class="ic sage">✓</span><span><span class="ce" style="color:var(--sage)">Guias de setembro</span><span class="ct" style="display:block">Prontas e conferidas pela equipe</span></span><span class="cv">R$ 2.148,82</span></button>
+          <button class="cartao urgente" type="button" id="appPendente"><span class="ic amber">!</span><span><span class="ce" style="color:var(--amber-deep)">Prazo da nota</span><span class="ct" style="display:block">São Lucas · nota até 30/10, faltam 5 dias</span></span></button>
+          <div style="margin-top:auto; padding-bottom:16px"><button class="botao-app" type="button" id="appEmitir">Emitir nota</button></div>
+        </div>
+
+        <div class="tela" data-tela="pagador" hidden>
+          <button class="voltar-app" type="button" data-ir="inicio">‹ Início</button>
+          <p class="nome" style="font-size:22px; margin-top:6px">Para quem é a nota?</p>
+          <ul class="lista-app">
+            <li><button type="button" data-pagador="Hospital São Lucas" data-valor="12800"><span class="ic">SL</span><span><span class="t1">Hospital São Lucas</span><br><span class="t2">mensal · nota até o dia 30</span></span></button></li>
+            <li><button type="button" data-pagador="Clínica Vida Plena" data-valor="2600"><span class="ic">VP</span><span><span class="t1">Clínica Vida Plena</span><br><span class="t2">por procedimento</span></span></button></li>
+            <li><button type="button" data-pagador="Hospital Santa Casa" data-valor="8400"><span class="ic">SC</span><span><span class="t1">Hospital Santa Casa</span><br><span class="t2">plantão eventual · retém ISS</span></span></button></li>
+          </ul>
+        </div>
+
+        <div class="tela" data-tela="valor" hidden>
+          <button class="voltar-app" type="button" data-ir="pagador">‹ Hospital</button>
+          <div class="visor" id="appVisor">R$ 0</div>
+          <div class="habito" id="appHabito"></div>
+          <div class="teclado" id="appTeclado"></div>
+          <div style="padding-bottom:16px"><button class="botao-app" type="button" id="appContinuar">Continuar</button></div>
+        </div>
+
+        <div class="tela" data-tela="revisao" hidden>
+          <button class="voltar-app" type="button" data-ir="valor">‹ Valor</button>
+          <p class="nome" style="font-size:22px; margin-top:6px">Confira a nota</p>
+          <div class="revisao" id="appRevisao"></div>
+          <div class="desc-nota" id="appDescricao"></div>
+          <div style="margin-top:auto; padding-bottom:16px; display:grid; gap:8px"><button class="botao-app" type="button" id="appEmitirAgora">Emitir agora</button></div>
+        </div>
+
+        <div class="folha" id="appFolha" role="dialog" aria-label="Nota autorizada">
+          <div class="selo-ok" aria-hidden="true">✓</div>
+          <h4>Nota autorizada</h4>
+          <p id="appFolhaTexto">NFS-e nº 1.284 · prefeitura de Belo Horizonte</p>
+          <div style="display:grid; gap:8px"><button class="botao-app" type="button" id="appZap">Enviar ao hospital pelo WhatsApp</button><button class="botao-app claro" type="button" id="appFechar">Voltar ao início</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 ======================================================== whatsapp -->
+<section class="cena" data-nome="WhatsApp" id="whatsapp">
+  <div class="miolo grade inversa">
+    <div>
+      <div class="conversa" aria-label="Demonstração da conversa com a SAVA no WhatsApp">
+        <div class="cab"><div class="av" aria-hidden="true">S</div><div><div class="n">SAVA</div><div class="s">conversa no WhatsApp</div></div></div>
+        <div class="fio" id="fio" aria-live="polite"></div>
+        <form class="compor" id="compor" autocomplete="off">
+          <label for="msgEntrada" style="position:absolute; left:-9999px">Mensagem</label>
+          <input id="msgEntrada" type="text" value="emite a nota dos plantões de domingo e segunda na Santa Casa, 4,2 mil cada">
+          <button type="submit" aria-label="Enviar">➤</button>
+        </form>
+      </div>
+    </div>
+    <div>
+      <p class="olho">A nota pelo WhatsApp</p>
+      <h2>Você escreve como escreveria a qualquer pessoa. Confere e toca em emitir.</h2>
+      <div class="versus">
+        <div class="vs antes"><span class="vs-rot">Na contabilidade tradicional</span>Mensagem ao escritório, espera pelo horário comercial, e o PDF chega depois.</div>
+        <div class="vs depois"><span class="vs-rot">Na SAVA</span>A qualquer hora, inclusive saindo do plantão: a SAVA monta a nota, e você confere e emite.</div>
+      </div>
+      <p class="corpo"><strong>A IA aponta o trecho; a regra converte.</strong> O modelo só copia pedaços da mensagem. Valor, data e hospital são convertidos por código, e o que não é lido com certeza vira pergunta, nunca chute.</p>
+      <div class="painel">
+        <p class="olho" style="margin-bottom:10px">O que a SAVA leu</p>
+        <div class="leitura" id="leitura"><div class="vazio">Envie a mensagem ao lado (ou escreva a sua).</div></div>
+      </div>
+      <div class="fila" style="margin-top:12px"><button class="pilula contorno" type="button" id="zapReiniciar">Recomeçar a conversa</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 ======================================================== guias numa cobrança -->
+<section class="cena" data-nome="As guias" id="guias">
+  <div class="miolo grade">
+    <div>
+      <p class="olho">Pagamento das guias</p>
+      <h2>No Presumido, são até seis obrigações por mês. Você paga uma vez, no cartão.</h2>
+      <p class="lead">A SAVA apura cada guia e desconta o que o hospital já reteve. Com a parceria com a <strong>Potencial Tecnologia</strong>, você paga tudo numa cobrança só, no cartão de crédito, e a Potencial paga cada guia no vencimento.</p>
+      <div class="versus">
+        <div class="vs antes"><span class="vs-rot">Na contabilidade tradicional</span>Uma guia por imposto, cada uma com o seu código e o seu vencimento.</div>
+        <div class="vs depois"><span class="vs-rot">Na SAVA</span>Uma mensagem com as guias conferidas, e um pagamento só.</div>
+      </div>
+      <p class="corpo">Exemplo: setembro de 2026 de um médico no Lucro Presumido, pago em outubro.</p>
+      <div class="fila"><button class="pilula" type="button" id="btnUnificar">Unificar no cartão</button><button class="pilula contorno" type="button" id="btnGuiasReiniciar">Recomeçar</button></div>
+      <p class="fonte">A integração com a API da Potencial Tecnologia está em implantação.</p>
+    </div>
+    <div class="painel guias-painel">
+      <div class="guias" id="listaGuias"></div>
+      <div class="unica" id="cobrancaUnica" hidden>
+        <div class="u-rot">Cobrança única no cartão de crédito</div>
+        <div class="u-valor num" id="uValor">R$ 0,00</div>
+        <div class="u-sub">3 guias pagas pela Potencial Tecnologia no vencimento · 3 obrigações zeradas pela compensação · os comprovantes voltam para a SAVA</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+(() => {
+'use strict';
+const quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const brl = (v, c = 2) => 'R$ ' + Number(v).toLocaleString('pt-BR', { minimumFractionDigits: c, maximumFractionDigits: c });
+const pct = (v, c = 2) => (v * 100).toLocaleString('pt-BR', { minimumFractionDigits: c, maximumFractionDigits: c }) + '%';
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const dorme = (ms) => new Promise((r) => setTimeout(r, quieto ? 0 : ms));
+
+function contar(el, alvo, formato = (n) => Math.round(n).toLocaleString('pt-BR'), dur = 1200) {
+  if (quieto) { el.textContent = formato(alvo); return; }
+  const t0 = performance.now();
+  const passo = (t) => { const k = Math.max(0, Math.min((t - t0) / dur, 1)); el.textContent = formato(alvo * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(passo); };
+  requestAnimationFrame(passo);
+}
+
+/* ---------------------------------------------------------------- fundo: uma rede que respira */
+(() => {
+  const cv = $('#fundo'); const cx = cv.getContext('2d'); let w, h, pts = [], mx = -999, my = -999, raf;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  function medir() { w = cv.clientWidth; h = cv.clientHeight; cv.width = w * dpr; cv.height = h * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.round(Math.min(90, (w * h) / 16000)); pts = Array.from({ length: n }, () => ({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - .5) * .18, vy: (Math.random() - .5) * .18, r: Math.random() * 1.4 + .4 })); desenhar(); }
+  function desenhar() {
+    cx.clearRect(0, 0, w, h);
+    for (let i = 0; i < pts.length; i++) {
+      const a = pts[i];
+      for (let j = i + 1; j < pts.length; j++) { const b = pts[j]; const d = Math.hypot(a.x - b.x, a.y - b.y); if (d < 130) { cx.strokeStyle = `rgba(169,187,156,${(1 - d / 130) * .13})`; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(b.x, b.y); cx.stroke(); } }
+      const dm = Math.hypot(a.x - mx, a.y - my); const perto = dm < 160 ? 1 - dm / 160 : 0;
+      cx.fillStyle = perto ? `rgba(227,198,146,${.35 + perto * .6})` : 'rgba(169,187,156,.35)';
+      cx.beginPath(); cx.arc(a.x, a.y, a.r + perto * 1.6, 0, Math.PI * 2); cx.fill();
+    }
+  }
+  function mover() { for (const p of pts) { p.x += p.vx; p.y += p.vy; if (p.x < -20) p.x = w + 20; if (p.x > w + 20) p.x = -20; if (p.y < -20) p.y = h + 20; if (p.y > h + 20) p.y = -20; } desenhar(); raf = requestAnimationFrame(mover); }
+  window.addEventListener('resize', medir); medir();
+  window.addEventListener('pointermove', (e) => { mx = e.clientX; my = e.clientY; if (quieto) desenhar(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) cancelAnimationFrame(raf); else if (!quieto) raf = requestAnimationFrame(mover); });
+  if (!quieto) raf = requestAnimationFrame(mover);
+})();
+
+/* ---------------------------------------------------------------- navegação entre cenas */
+/* Computador: as cenas uma embaixo da outra, na rolagem da página. Celular (html.modo-celular): o <main> é um
+   carrossel de lado, uma cena por tela, e cada cena rola em pé por dentro. */
+const celular = document.documentElement.classList.contains('modo-celular');
+const palco = $('#cenas'), navAnt = $('#navAnt'), navProx = $('#navProx');
+const cenas = $$('.cena'); const pontos = $('#pontos'); const contador = $('#contador'); let atual = 0, navegando = false, soltar = 0;
+const aoEntrar = {};
+cenas.forEach((c, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', `${i + 1}. ${c.dataset.nome}`); b.title = c.dataset.nome; b.addEventListener('click', () => ir(i)); pontos.appendChild(b); });
+function marcar(i) {
+  atual = i;
+  $$('button', pontos).forEach((b, k) => { b.setAttribute('aria-current', String(k === i)); b.classList.toggle('visto', k < i); });
+  contador.textContent = String(i + 1).padStart(2, '0') + ' / ' + String(cenas.length).padStart(2, '0');
+  if (celular) {
+    const ultima = i === cenas.length - 1;
+    navAnt.disabled = i === 0;
+    navProx.firstChild.textContent = (i === 0 ? 'Começar' : ultima ? 'Voltar ao início' : 'Próximo') + ' ';
+    navProx.lastElementChild.hidden = ultima;
+  }
+  const c = cenas[i]; if (!c.classList.contains('ativa')) { c.classList.add('ativa'); aoEntrar[c.id]?.(); }
+}
+/* A seta leva exatamente à cena seguinte: o índice é nosso, e o observador fica quieto enquanto a rolagem anda. */
+function ir(i) {
+  i = Math.max(0, Math.min(cenas.length - 1, i)); marcar(i);
+  navegando = true; clearTimeout(soltar);
+  if (celular) palco.scrollTo({ left: cenas[i].offsetLeft, behavior: quieto ? 'auto' : 'smooth' });
+  else window.scrollTo({ top: cenas[i].getBoundingClientRect().top + window.scrollY, behavior: quieto ? 'auto' : 'smooth' });
+  soltar = setTimeout(() => { navegando = false; }, 800);
+}
+/* Cena mais alta que a tela: a seta rola dentro dela antes de pular de cena (no computador). */
+function passo(dir) {
+  if (celular) { ir(atual + dir); return; }
+  const r = cenas[atual].getBoundingClientRect(), vh = window.innerHeight, comp = quieto ? 'auto' : 'smooth';
+  if (dir > 0 && r.bottom > vh + 8) { window.scrollBy({ top: Math.min(vh * .8, r.bottom - vh), behavior: comp }); return; }
+  if (dir < 0 && r.top < -8) { window.scrollBy({ top: Math.max(-vh * .8, r.top), behavior: comp }); return; }
+  ir(atual + dir);
+}
+/* Traz para a tela o pedaço da simulação que acabou de mudar, se ele estiver fora dela: no celular, entre as duas
+   barras, rolando a cena; no computador, abaixo da barra do topo, rolando a página.
+   alinhar = 'topo' (só no celular): põe o começo dele logo abaixo da barra de cima, para o que ainda vai crescer. */
+function mostrar(el, alinhar) {
+  if (!el || !el.isConnected) return;
+  const cena = el.closest('.cena'); if (!cena) return;
+  /* a posição de layout (offsetTop), sem o deslocamento das animações de entrada, que ainda estão andando agora */
+  let y = 0, n = el; for (; n && n !== cena; n = n.offsetParent) y += n.offsetTop;
+  const r = n === cena ? (() => { const t = cena.getBoundingClientRect().top + cena.clientTop + y - cena.scrollTop; return { top: t, bottom: t + el.offsetHeight }; })() : el.getBoundingClientRect();
+  const cima = $('.topo').getBoundingClientRect().bottom;
+  const baixo = celular ? navAnt.getBoundingClientRect().top - 8 : window.innerHeight - 16;
+  let d = 0;
+  if ((celular && alinhar === 'topo') || r.top < cima) d = r.top - cima;
+  else if (r.bottom > baixo) d = Math.min(r.bottom - baixo, r.top - cima);
+  if (Math.abs(d) <= 2) return;
+  (celular ? cena : window).scrollBy({ top: d, behavior: quieto ? 'auto' : 'smooth' });
+}
+if (celular) {
+  /* a cena da vez é a posição do carrossel dividida pela largura de uma cena */
+  let quadro = 0;
+  palco.addEventListener('scroll', () => {
+    if (quadro) return;
+    quadro = requestAnimationFrame(() => {
+      quadro = 0; if (navegando) return;
+      const i = Math.round(palco.scrollLeft / Math.max(1, palco.clientWidth));
+      if (i !== atual && cenas[i]) marcar(i);
+    });
+  }, { passive: true });
+  /* a altura livre entre as duas barras (--area) dá o tamanho do iPhone do app e da conversa do WhatsApp;
+     em tela baixa (iPhone SE, celular deitado) o iPhone encolhe inteiro, com zoom, em vez de cortar o teclado */
+  const encaixar = () => {
+    const area = Math.round(navAnt.getBoundingClientRect().top - $('.topo').getBoundingClientRect().bottom);
+    document.documentElement.style.setProperty('--area', area + 'px');
+    const cel = $('#celular'); cel.style.zoom = '';
+    const alto = cel.offsetHeight;
+    if (area - 24 < alto) cel.style.zoom = String(Math.max(.7, (area - 24) / alto));
+  };
+  encaixar();
+  /* girar o aparelho muda a largura: a cena da vez continua encaixada */
+  window.addEventListener('resize', () => { encaixar(); palco.scrollTo({ left: cenas[atual].offsetLeft, behavior: 'auto' }); });
+  navAnt.addEventListener('click', () => ir(atual - 1));
+  navProx.addEventListener('click', () => ir(atual === cenas.length - 1 ? 0 : atual + 1));
+} else {
+  const io = new IntersectionObserver((ents) => {
+    if (navegando) return;
+    for (const e of ents) if (e.isIntersecting) marcar(cenas.indexOf(e.target));
+  }, { rootMargin: '-50% 0px -50% 0px', threshold: 0 });
+  cenas.forEach((c) => io.observe(c));
+}
+document.addEventListener('keydown', (e) => {
+  if (document.querySelector('dialog[open]')) return; /* com a ficha aberta, as teclas rolam a ficha, não as cenas */
+  const alvo = e.target instanceof Element ? e.target : document.body;
+  if (alvo.closest('input, textarea, select')) return;
+  if (alvo.closest('button, summary') && (e.key === ' ' || e.key === 'Enter')) return;
+  /* no celular, ↑ e ↓ ficam com a rolagem da cena; os lados trocam de cena */
+  const frente = (celular ? ['ArrowRight', 'PageDown', ' '] : ['ArrowDown', 'ArrowRight', 'PageDown', ' ']).includes(e.key);
+  const tras = (celular ? ['ArrowLeft', 'PageUp'] : ['ArrowUp', 'ArrowLeft', 'PageUp']).includes(e.key);
+  if (frente || tras) { e.preventDefault(); if (e.repeat) return; passo(frente ? 1 : -1); }
+  else if (e.key === 'Home') ir(0); else if (e.key === 'End') ir(cenas.length - 1);
+  else if (e.key === 'f' || e.key === 'F') { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {}); else document.exitFullscreen?.(); }
+});
+marcar(0);
+
+/* ---------------------------------------------------------------- 3. o app */
+(() => {
+  const cel = $('#celular'); let pagador = null, valor = 0, sugerido = 0, faturado = 3100, notas = 1, num = 1284; const pagadores = new Set(['Clínica Vida Plena']);
+  const resumoMes = () => `${notas} ${notas === 1 ? 'nota' : 'notas'} · ${pagadores.size} ${pagadores.size === 1 ? 'pagador' : 'pagadores'}`;
+  const telas = $$('.tela', cel);
+  function tela(n) { telas.forEach((t) => (t.hidden = t.dataset.tela !== n)); }
+  $$('[data-ir]', cel).forEach((b) => b.addEventListener('click', () => tela(b.dataset.ir)));
+  $('#appEmitir').addEventListener('click', () => tela('pagador'));
+  $('#appPendente').addEventListener('click', () => escolher('Hospital São Lucas', 12800));
+  $('#appGuia').addEventListener('click', () => ir(cenas.indexOf($('#whatsapp'))));
+  $$('[data-pagador]', cel).forEach((b) => b.addEventListener('click', () => escolher(b.dataset.pagador, +b.dataset.valor)));
+  function escolher(p, v) { pagador = p; sugerido = v; valor = v; digitou = false; mostrarValor(); $('#appHabito').textContent = `As últimas 3 notas para ${{ 'Hospital São Lucas': 'o São Lucas', 'Clínica Vida Plena': 'a Vida Plena', 'Hospital Santa Casa': 'a Santa Casa' }[p] || p} foram de ${brl(v, 0)}. Toque para mudar.`; tela('valor'); }
+  function mostrarValor() { $('#appVisor').textContent = brl(valor, 0); $('#appContinuar').disabled = !(valor > 0); }
+  const tec = $('#appTeclado'); let digitou = false;
+  ['1', '2', '3', '4', '5', '6', '7', '8', '9', '00', '0', '⌫'].forEach((k) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = k; b.setAttribute('aria-label', k === '⌫' ? 'Apagar' : k);
+    b.addEventListener('click', () => { if (!digitou) { valor = 0; digitou = true; } if (k === '⌫') valor = Math.floor(valor / 10); else valor = Math.min(999999, +(String(valor) + k)); mostrarValor(); }); tec.appendChild(b); });
+  $('#appContinuar').addEventListener('click', () => { digitou = false;
+    // a fatia de ISS do mês anterior ao da prestação (LC 123, art. 21, § 4º, I): setembro do dossiê, 7,20% × 32%
+    const issNota = 0.072 * 0.32;
+    $('#appRevisao').innerHTML = [['Hospital', pagador], ['Valor', brl(valor)], ['Mês do plantão', 'outubro de 2026'], ['Alíquota de ISS na nota', pct(issNota)], ['Retenção de ISS', pagador.includes('Santa Casa') ? 'sim, pelo hospital' : 'não']]
+      .map(([k, v]) => `<div class="linha"><span class="k">${k}</span><span class="v num">${esc(v)}</span></div>`).join('');
+    const desc = pagador.includes('São Lucas') ? 'Plantões médicos em escala fixa no pronto atendimento, <b>4 plantões de 12h</b>, <b>outubro/2026</b>' : pagador.includes('Vida Plena') ? 'Procedimento ambulatorial realizado em <b>14/10/2026</b>' : 'Plantão médico de 24h, cobertura eventual em <b>08/10/2026</b>';
+    $('#appDescricao').innerHTML = `<span style="font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--sage); font-weight:800">Do jeito das suas notas antigas</span><br>${desc}`;
+    tela('revisao'); });
+  $('#appEmitirAgora').addEventListener('click', async () => { const b = $('#appEmitirAgora'); b.disabled = true; b.textContent = 'Transmitindo à prefeitura…'; await dorme(900);
+    b.disabled = false; b.textContent = 'Emitir agora'; $('#appFolhaTexto').textContent = `NFS-e nº ${num.toLocaleString('pt-BR')} · ${brl(valor)} · ${pagador}`; $('#appFolha').classList.add('aberta'); });
+  function fechar() { $('#appFolha').classList.remove('aberta'); faturado += valor; notas += 1; num += 1; pagadores.add(pagador); tela('inicio');
+    contar($('#appFaturado'), faturado, (n) => brl(n, 0), 900); $('#appFaturadoSub').textContent = resumoMes(); $('#appPendente').hidden = pagador.includes('São Lucas') ? true : $('#appPendente').hidden; }
+  $('#appFechar').addEventListener('click', fechar); $('#appZap').addEventListener('click', fechar);
+  $('#appReiniciar').addEventListener('click', () => { faturado = 3100; notas = 1; num = 1284; pagadores.clear(); pagadores.add('Clínica Vida Plena'); $('#appFolha').classList.remove('aberta'); $('#appPendente').hidden = false; $('#appFaturado').textContent = 'R$ 3.100'; $('#appFaturadoSub').textContent = resumoMes(); tela('inicio'); });
+})();
+
+/* ---------------------------------------------------------------- 4. a conversa */
+(() => {
+  const fio = $('#fio'), leitura = $('#leitura'), entrada = $('#msgEntrada');
+  const HOJE = new Date(2026, 9, 14); // quarta, 14/10/2026
+  const HOSPITAIS = [{ k: ['são lucas', 'sao lucas'], n: 'Hospital São Lucas' }, { k: ['vida plena'], n: 'Clínica Vida Plena' }, { k: ['santa casa'], n: 'Hospital Santa Casa' }];
+  const SEMANA = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+  let estado = {}, num = 1285;
+  const hora = (() => { let m = 41; return () => { m += 1; return `9:${String(m % 60).padStart(2, '0')}`; }; })();
+  function rolar() { fio.scrollTop = fio.scrollHeight; }
+  function bolha(quem, html, extra = '') { const d = document.createElement('div'); d.className = 'msg ' + quem; d.innerHTML = html + extra + `<span class="h">${hora()}${quem === 'eu' ? ' ✓✓' : ''}</span>`; fio.appendChild(d); rolar(); return d; }
+  async function sava(html, extra = '', espera = 700) { const t = document.createElement('div'); t.className = 'digitando'; t.innerHTML = '<i></i><i></i><i></i>'; fio.appendChild(t); rolar(); await dorme(espera); t.remove(); return bolha('sava', html, extra); }
+  function separador(t) { const s = document.createElement('div'); s.className = 'separador'; s.textContent = t; fio.appendChild(s); rolar(); }
+  const fdata = (dt) => `${String(dt.getDate()).padStart(2, '0')}/${String(dt.getMonth() + 1).padStart(2, '0')}`;
+
+  function ler(texto) {
+    const t = texto.toLowerCase(); const achados = []; const r = { trechos: [] };
+    let m = texto.match(/(\d+(?:[.,]\d+)?)\s*(mil|k)\b/i);
+    if (m) { r.valor = parseFloat(m[1].replace(',', '.')) * 1000; r.trechos.push({ tipo: 'valor', de: m[0], para: brl(r.valor) }); }
+    else if ((m = texto.match(/(?:r\$\s*)?(\d{1,3}(?:\.\d{3})+|\d{3,6})(?:,(\d{2}))?/i))) { r.valor = parseInt(m[1].replace(/\./g, ''), 10) + (m[2] ? +m[2] / 100 : 0); r.trechos.push({ tipo: 'valor', de: m[0].trim(), para: brl(r.valor) }); }
+    for (const h of HOSPITAIS) for (const k of h.k) { const i = t.indexOf(k); if (i >= 0 && !r.pagador) { r.pagador = h.n; r.trechos.push({ tipo: 'hospital', de: texto.substr(i, k.length), para: h.n }); } }
+    const dias = [];
+    for (const [rx, off] of [[/\banteontem\b/, 2], [/\bontem\b/, 1], [/\bhoje\b/, 0]]) { const mm = t.match(rx); if (mm) { const dt = new Date(HOJE); dt.setDate(dt.getDate() - off); dias.push({ de: texto.substr(mm.index, mm[0].length), dt }); } }
+    SEMANA.forEach((nome, wd) => { const rx = new RegExp('\\b' + nome.replace('á', '[aá]') + '(?:-feira)?\\b', 'i'); const mm = texto.match(rx);
+      if (mm) { const dt = new Date(HOJE); let back = (HOJE.getDay() - wd + 7) % 7; if (back === 0) back = 7; dt.setDate(dt.getDate() - back); dias.push({ de: mm[0], dt }); } });
+    for (const mm of texto.matchAll(/\b(\d{1,2})\/(\d{1,2})\b/g)) dias.push({ de: mm[0], dt: new Date(2026, +mm[2] - 1, +mm[1]) });
+    dias.sort((a, b) => a.dt - b.dt);
+    if (dias.length) { r.dias = dias.map((x) => x.dt); r.trechos.push({ tipo: 'dias', de: dias.map((x) => x.de).join(' e '), para: dias.map((x) => fdata(x.dt)).join(' e ') + '/2026' }); }
+    m = t.match(/(\d+)\s*plant/); r.qtd = m ? +m[1] : (dias.length || 1);
+    if (m) r.trechos.push({ tipo: 'plantões', de: m[0], para: `${r.qtd} plantões` });
+    r.cada = /\bcada\b|\bpor plant/.test(t); r.total = /\btotal\b/.test(t);
+    if (r.cada) r.trechos.push({ tipo: 'regra', de: (texto.match(/cada|por plant\w*/i) || ['cada'])[0], para: 'valor por plantão' });
+    return r;
+  }
+  function marcar(texto, trechos) { let h = esc(texto); for (const tr of trechos) { if (tr.tipo === 'regra' && !tr.de) continue; const de = esc(tr.de); if (!de) continue; h = h.split(de).join(`<mark>${de}</mark>`); } return h; }
+  function mostrarLeitura(r) {
+    leitura.innerHTML = r.trechos.length ? r.trechos.map((tr, i) => `<div class="trecho" style="animation-delay:${i * .12}s"><span class="tipo">${tr.tipo}</span><span class="de">"${esc(tr.de)}"</span><span class="seta">→</span><span class="para">${esc(tr.para)}</span></div>`).join('') : '<div class="vazio">Nada lido com certeza.</div>';
+  }
+  async function proximoPasso() {
+    const r = estado.r;
+    if (!r.pagador) { await sava('Para qual hospital é essa nota?', `<div class="botoes">${HOSPITAIS.map((h) => `<button type="button" data-h="${h.n}">${h.n}</button>`).join('')}</div>`); return; }
+    if (!r.valor) { await sava('Não achei o valor com certeza. Quanto foi?'); estado.espera = 'valor'; return; }
+    if (r.qtd > 1 && !r.cada && !r.total) { await sava(`${brl(r.valor)} é o valor de cada plantão ou o total?`, '<div class="botoes"><button type="button" data-q="cada">Cada plantão</button><button type="button" data-q="total">O total</button></div>'); return; }
+    const total = r.cada ? r.valor * r.qtd : r.valor; estado.totalNota = total;
+    const dias = r.dias ? r.dias.map(fdata).join(' e ') : 'outubro';
+    const linhas = [['Hospital', r.pagador], ['Plantões', `${r.qtd} (${dias})`], ['Valor', brl(total)], ['Descrição', 'do jeito das suas notas antigas']];
+    await sava('Confere a nota?', `<div class="proposta">${linhas.map(([k, v]) => `<div class="l"><span class="k">${k}</span><span class="v">${esc(v)}</span></div>`).join('')}</div><div class="botoes"><button type="button" data-a="emitir">Emitir</button><button type="button" data-a="corrigir">Corrigir</button></div>`, 900);
+  }
+  async function aoEnviar(texto) {
+    if (!texto.trim()) return;
+    if (estado.espera === 'valor') { estado.espera = null; const r2 = ler(texto); if (r2.valor) { estado.r.valor = r2.valor; estado.r.trechos.push(...r2.trechos.filter((x) => x.tipo === 'valor')); } bolha('eu', esc(texto)); mostrarLeitura(estado.r); return proximoPasso(); }
+    estado = { r: ler(texto) };
+    bolha('eu', marcar(texto, estado.r.trechos)); mostrarLeitura(estado.r); await proximoPasso();
+  }
+  fio.addEventListener('click', async (e) => {
+    const b = e.target.closest('button'); if (!b || b.disabled) return;
+    $$('button', b.parentElement).forEach((x) => (x.disabled = true));
+    if (b.dataset.h) { bolha('eu', esc(b.dataset.h)); estado.r.pagador = b.dataset.h; estado.r.trechos.push({ tipo: 'hospital', de: b.dataset.h, para: b.dataset.h }); mostrarLeitura(estado.r); return proximoPasso(); }
+    if (b.dataset.q) { bolha('eu', b.dataset.q === 'cada' ? 'Cada plantão' : 'O total'); estado.r.cada = b.dataset.q === 'cada'; estado.r.total = !estado.r.cada; return proximoPasso(); }
+    if (b.dataset.a === 'cartao' || b.dataset.a === 'auto') {
+      bolha('eu', b.dataset.a === 'cartao' ? 'Pagar tudo no cartão' : 'Deixar automático todo mês');
+      await sava(b.dataset.a === 'cartao' ? 'Pronto: as duas guias viraram uma cobrança só de R$ 2.148,82 no seu cartão. A Potencial Tecnologia, nossa parceira, paga cada guia no vencimento, e os comprovantes chegam aqui.' : 'Pronto: todo mês, as guias entram sozinhas no seu cartão numa cobrança só, e a Potencial Tecnologia paga cada uma no vencimento. Você não precisa fazer mais nada.', '', 900);
+      return;
+    }
+    if (b.dataset.a === 'corrigir') { await sava('Sem problema. Me diz o que muda que eu monto de novo.'); return; }
+    if (b.dataset.a === 'emitir') {
+      await sava(`Nota nº ${num.toLocaleString('pt-BR')} autorizada pela prefeitura ✓`, `<div class="doc"><span class="pdf">PDF</span><span>nfse-${num}.pdf · ${brl(estado.totalNota)}</span></div>`, 1100); num += 1;
+      await dorme(900); separador('17 de outubro');
+      await sava('Olá, Marina! As guias de setembro estão prontas e conferidas pela equipe da SAVA: <b>DAS de R$ 1.108,80</b> e <b>DARF da DCTFWeb de R$ 1.040,02</b>, com vencimento em 20/10. Total de <b>R$ 2.148,82</b>.', '<div class="doc"><span class="pdf">PDF</span><span>das-2026-09.pdf · R$ 1.108,80</span></div><div class="doc"><span class="pdf">PDF</span><span>darf-dctfweb-2026-09.pdf · R$ 1.040,02</span></div><div class="botoes"><button type="button" data-a="cartao">Pagar tudo no cartão</button><button type="button" data-a="auto">Deixar automático todo mês</button></div>', 900);
+      return;
+    }
+  });
+  $('#compor').addEventListener('submit', (e) => { e.preventDefault(); const t = entrada.value; entrada.value = ''; aoEnviar(t); });
+  async function iniciar() { fio.innerHTML = ''; leitura.innerHTML = '<div class="vazio">Envie a mensagem ao lado (ou escreva a sua).</div>'; estado = {}; entrada.value = 'emite a nota dos plantões de domingo e segunda na Santa Casa, 4,2 mil cada';
+    bolha('sava', 'Olá, Marina! Pode me mandar o pedido da nota do jeito que você mandaria a qualquer pessoa.'); }
+  $('#zapReiniciar').addEventListener('click', iniciar); iniciar();
+})();
+
+/* ---------------------------------------------------------------- 4a. o pedido por e-mail */
+(() => {
+  const corpo = $('#jeCorpo'), titulo = $('#jeTitulo'), campos = $('#camposEmail'), fio = $('#zmFio'), etapas = $$('#etapasEmail li');
+  const END = 'marina.costa@nota.savatecnologia.com.br';
+  let rodando = false, emitida = false;
+  function etapa(n) { etapas.forEach((li) => { const k = +li.dataset.e; li.className = k < n ? 'feita' : k === n ? 'agora' : ''; }); }
+  function zap(html, extra = '') { const d = document.createElement('div'); d.className = 'msg sava'; d.innerHTML = html + extra + '<span class="h">9:' + (40 + fio.children.length) + '</span>'; fio.appendChild(d); }
+  function inicio() {
+    rodando = false; emitida = false; etapa(0); titulo.textContent = 'Endereço da Dra. Marina'; fio.innerHTML = '';
+    corpo.innerHTML = '<p style="margin:0 0 8px">Ao contratar a SAVA, a Dra. Marina ganha um endereço só dela para os pedidos de nota:</p><p><span class="end">' + END + '</span></p><p style="color:var(--ink-soft); font-size:12.5px; margin:10px 0 0">Ela informa esse endereço ao financeiro de cada hospital uma vez. A SAVA cuida do resto.</p>';
+    campos.innerHTML = '<div class="vazio">Toque em "Simular o mês".</div>';
+    zap('Olá, Marina! Seu endereço para pedidos de nota é <b>' + END + '</b>. Passe esse endereço ao financeiro dos hospitais e eu cuido do resto.');
+  }
+  async function simular() {
+    if (rodando) return; rodando = true; fio.innerHTML = ''; campos.innerHTML = '<div class="vazio">Aguardando o pedido do hospital…</div>';
+    etapa(1); titulo.textContent = 'Enviado · para o financeiro do Hospital São Lucas';
+    corpo.innerHTML = '<div class="cab-msg entra"><span class="k">De</span><span class="v">Dra. Marina Costa</span><span class="k">Para</span><span class="v">Financeiro · Hospital São Lucas</span><span class="k">Assunto</span><span class="v">Novo endereço para pedidos de nota</span></div><p class="entra">Olá! A partir de agora, por favor, mandem os pedidos de nota fiscal e as escalas para <span class="end">' + END + '</span>. Obrigada!</p><span class="enviado entra">✓ Enviado em 01/10</span>';
+    mostrar($('#janelaEmail'));
+    await dorme(1700);
+    etapa(2); titulo.textContent = 'Chegou · ' + END;
+    corpo.innerHTML = '<div class="cab-msg entra"><span class="k">De</span><span class="v">Financeiro · Hospital São Lucas</span><span class="k">Para</span><span class="v">' + END + '</span><span class="k">Assunto</span><span class="v">Escala e notas fiscais · outubro/2026</span></div>' +
+      '<div class="entra" id="textoHosp">Prezados, segue a escala do pronto atendimento de <mark data-c="mes">outubro/2026</mark>. Favor emitir a nota até o dia 30, no valor de <mark data-c="valor">R$ 12.800,00</mark>, referente aos plantões de 12h. <mark data-c="iss">O ISS não será retido.</mark>' +
+      '<table><thead><tr><th>Data</th><th>Médico</th><th>Turno</th></tr></thead><tbody>' +
+      '<tr class="dela"><td>03/10</td><td><mark data-c="medico">Dra. Marina Costa</mark></td><td>12h</td></tr><tr><td>04/10</td><td>Dr. Rafael Teixeira</td><td>12h</td></tr>' +
+      '<tr class="dela"><td>10/10</td><td>Dra. Marina Costa</td><td>12h</td></tr><tr class="dela"><td>17/10</td><td>Dra. Marina Costa</td><td>12h</td></tr>' +
+      '<tr><td>18/10</td><td>Dr. Rafael Teixeira</td><td>12h</td></tr><tr class="dela"><td>24/10</td><td>Dra. Marina Costa</td><td>12h</td></tr></tbody></table></div>';
+    mostrar($('#janelaEmail'));
+    await dorme(1600);
+    etapa(3); campos.innerHTML = '';
+    mostrar($('#leituraEmail'), 'topo');
+    const LIDOS = [
+      ['médico', 'Dra. Marina Costa', 'só as linhas dela, pelo nome e pelo CRM'],
+      ['plantões', '03, 10, 17 e 24/10', '4 plantões de 12h'],
+      ['mês do serviço', 'outubro/2026', 'outubro de 2026'],
+      ['valor da nota', 'R$ 12.800,00', 'R$ 12.800,00 · confere com 4 × R$ 3.200'],
+      ['instrução fiscal', 'O ISS não será retido.', 'sem retenção · igual à ficha do hospital ✓'],
+    ];
+    for (const [tipo, de, para] of LIDOS) { await dorme(420); campos.insertAdjacentHTML('beforeend', '<div class="trecho"><span class="tipo">' + tipo + '</span><span class="de">"' + esc(de) + '"</span><span class="seta">→</span><span class="para">' + esc(para) + '</span></div>'); }
+    await dorme(600);
+    etapa(4);
+    zap('Olá, Marina! Chegou o pedido do <b>Hospital São Lucas</b>: 1 nota de <b>R$ 12.800,00</b>, 4 plantões em outubro (03, 10, 17 e 24). Confere e eu emito.', '<div class="botoes"><button type="button" data-z="emitir">Emitir a nota</button><button type="button" data-z="corrigir">Corrigir</button></div>');
+    mostrar($('#zapMini'));
+    rodando = false;
+  }
+  fio.addEventListener('click', async (e) => {
+    const b = e.target.closest('button[data-z]'); if (!b || emitida) return; $$('button', b.parentElement).forEach((x) => (x.disabled = true));
+    if (b.dataset.z === 'corrigir') { zap('Sem problema. Abri o app com tudo preenchido para você ajustar.'); mostrar(fio.lastElementChild); return; }
+    emitida = true; await dorme(700); zap('Nota nº 1.283 autorizada pela prefeitura ✓ Aqui está o PDF, com a mensagem pronta para o financeiro do São Lucas.', '<div class="doc"><span class="pdf">PDF</span><span>nfse-1283.pdf · R$ 12.800,00</span></div>');
+    mostrar(fio.lastElementChild);
+  });
+  $('#btnEmail').addEventListener('click', simular); $('#btnEmailReiniciar').addEventListener('click', inicio);
+  inicio();
+})();
+
+/* ---------------------------------------------------------------- 4b. guias unificadas (dossiê: Henrique, setembro de 2026) */
+(() => {
+  const GUIAS = [
+    { n: 'PIS', o: 'compensado com o PIS retido pelos tomadores', v: 0 },
+    { n: 'Cofins', o: 'compensada com a Cofins retida', v: 0 },
+    { n: 'DARF da DCTFWeb (INSS)', o: 'compensado com o INSS de 11% retido pelo hospital', v: 0 },
+    { n: 'ISS', o: 'prefeitura de Belo Horizonte', v: 1206.00 },
+    { n: 'IRPJ do 3º trimestre', o: 'DARF 2089 · vence em 30/10', v: 3818.70 },
+    { n: 'CSLL do 3º trimestre', o: 'DARF 2372 · vence em 30/10', v: 2265.16 },
+  ];
+  const lista = $('#listaGuias'), unica = $('#cobrancaUnica'); let feito = false;
+  function montar() {
+    feito = false; unica.hidden = true;
+    lista.innerHTML = GUIAS.map((g) => `<div class="guia ${g.v ? '' : 'zero'}"><span class="g-n">${g.n}</span><span class="g-o">${g.o}</span><span class="g-v">${g.v ? brl(g.v) : 'R$ 0,00'}</span></div>`).join('');
+  }
+  async function unificar() {
+    if (feito) return; feito = true;
+    const els = $$('.guia', lista); const alvo = lista.getBoundingClientRect();
+    els.forEach((el, i) => { const r = el.getBoundingClientRect(); const dy = alvo.bottom - r.bottom + 30;
+      setTimeout(() => { el.style.transform = `translateY(${quieto ? 0 : dy}px) scale(.92)`; el.classList.add('junta'); }, quieto ? 0 : i * 110); });
+    await dorme(els.length * 110 + 650);
+    lista.innerHTML = ''; unica.hidden = false; mostrar(unica);
+    contar($('#uValor'), GUIAS.reduce((s, g) => s + g.v, 0), (n) => brl(n), 1100);
+  }
+  $('#btnUnificar').addEventListener('click', unificar);
+  $('#btnGuiasReiniciar').addEventListener('click', montar);
+  montar();
+})();
+
+
+/* ---------------------------------------------------------------- 2. o mês lado a lado */
+(() => {
+  /* [quem, como, rótulo do chip, o toque que sobra para o médico] */
+  const F = [
+    { q: 'no primeiro mês', n: 'Ficha de cada hospital', cena: 'primeiro',
+      t: ['voce', 'Você explica cada hospital: a descrição, o código do serviço, quem retém ISS.'],
+      s: ['sava', 'A SAVA lê as suas notas antigas e monta a ficha de cada hospital.'] },
+    { q: 'começo do mês', n: 'Escala do hospital', cena: 'email',
+      t: ['voce', 'Chega no seu e-mail; você procura as suas linhas e repassa.'],
+      s: ['sava', 'Chega no seu endereço na SAVA, que lê a escala e monta a nota.'] },
+    { q: 'depois do plantão', n: 'Emitir a nota', cena: 'whatsapp',
+      t: ['voce', 'Você pede ao escritório e espera o horário comercial, ou emite sozinho no Emissor Nacional.'],
+      s: ['toque', 'A nota chega pronta no WhatsApp; você confere e toca em emitir.', 'você confere', 'conferir a nota'] },
+    { q: 'logo depois', n: 'Nota para o hospital', cena: 'whatsapp',
+      t: ['voce', 'Você baixa o PDF e manda ao financeiro.'],
+      s: ['toque', 'Volta no WhatsApp com o PDF e a mensagem pronta para encaminhar.', 'você encaminha', 'encaminhar ao hospital'] },
+    { q: 'antes do prazo', n: 'Prazo do hospital', cena: 'prazo',
+      t: ['voce', 'Fica na sua cabeça; nota fora do prazo empurra o pagamento para o mês seguinte.'],
+      s: ['sava', 'Aviso 5 dias antes do prazo, e a data em que cada nota deve cair.'] },
+    { q: 'todo mês', n: 'Calcular o imposto', cena: 'imposto',
+      t: ['escr', 'O escritório calcula; você recebe o valor da guia.'],
+      s: ['sava', 'A conta aberta, conferida com a da Receita antes de a guia sair.'] },
+    { q: 'até o dia 20', n: 'Pagar as guias', cena: 'guias',
+      t: ['voce', 'Uma guia por imposto, cada uma com o seu código e o seu vencimento.'],
+      s: ['toque', 'As guias chegam juntas no WhatsApp, e dá para pagar tudo numa cobrança só, no cartão.', 'você paga', 'pagar a guia'] },
+    { q: 'todo mês', n: 'Pró-labore, eSocial e DCTFWeb', cena: 'comparador',
+      t: ['escr', 'Feitos pelo escritório, sem que você veja a conta do pró-labore.'],
+      s: ['sava', 'Transmitidos pela SAVA, com o pró-labore escolhido pela conta, à vista.'] },
+    { q: 'uma vez por ano', n: 'Certificado digital', cena: 'bastidores',
+      t: ['voce', 'Vence, e você descobre quando a nota não sai.'],
+      s: ['toque', 'O app mostra quanto falta para vencer, e a troca é feita nele.', 'você troca', 'trocar o certificado, uma vez por ano'] },
+  ];
+  const ROT = { voce: 'você', escr: 'escritório', sava: 'SAVA' };
+  const caixa = $('#fluxos'), resumo = $('#resumoMes'); let modo = 'trad';
+  caixa.innerHTML = F.map((f, i) => `<div class="fx" data-i="${i}"><span class="fx-q">${esc(f.q)}</span><span class="fx-n">${esc(f.n)}</span><span class="fx-c"></span><span class="fx-w"><span class="quem"></span></span>${document.getElementById(f.cena) ? `<button class="mini contorno fx-ver" type="button" data-cena="${f.cena}" aria-label="Ver a demonstração: ${esc(f.n)}">ver ›</button>` : '<span></span>'}</div>`).join('');
+  const linhas = $$('.fx', caixa);
+  const juntar = (l) => (l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' e ' + l[l.length - 1]);
+  function pintar(i) {
+    const [tipo, txt, rot] = modo === 'trad' ? F[i].t : F[i].s, li = linhas[i], q = li.querySelector('.quem');
+    li.querySelector('.fx-c').textContent = txt; q.className = 'quem ' + tipo; q.textContent = rot || ROT[tipo]; li.classList.toggle('sava', modo === 'sava');
+  }
+  function escreverResumo() {
+    const n = F.length;
+    if (modo === 'trad') {
+      const v = F.filter((f) => f.t[0] === 'voce').length, e = F.filter((f) => f.t[0] === 'escr').length;
+      resumo.innerHTML = `Na contabilidade tradicional, <strong>${v} dos ${n} fluxos começam por você</strong>. Os outros ${e} acontecem no escritório, sem que você veja a conta.`;
+    } else {
+      const s = F.filter((f) => f.s[0] === 'sava').length, t = F.filter((f) => f.s[0] === 'toque');
+      resumo.innerHTML = `Com a SAVA, <strong>${s} dos ${n} fluxos ficam inteiros com a SAVA</strong>. Os outros ${t.length} viram um toque seu: ${juntar(t.map((f) => f.s[3]))}.`;
+    }
+  }
+  function trocar(m) {
+    if (m === modo) return; modo = m;
+    $$('#modoMes button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.modo === m)));
+    linhas.forEach((li, i) => setTimeout(() => { pintar(i); li.classList.remove('brilha'); void li.offsetWidth; if (!quieto) li.classList.add('brilha'); }, quieto ? 0 : i * 70));
+    escreverResumo();
+  }
+  $$('#modoMes button').forEach((b) => b.addEventListener('click', () => trocar(b.dataset.modo)));
+  caixa.addEventListener('click', (e) => { const b = e.target.closest('[data-cena]'); if (b) ir(cenas.indexOf(document.getElementById(b.dataset.cena))); });
+  linhas.forEach((_, i) => pintar(i)); escreverResumo();
+})();
+
+
+})();
+</script>
+<!-- Umami: conta as visitas sem cookie, como no resto do site (mesmo painel; a página aparece como /apresentacao/).
+     data-domains: só conta no endereço de verdade, nunca nos testes locais. -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="a3dda8f0-5c70-41b0-bb3f-3d23d72b592b" data-domains="savatecnologia.com.br"></script>
+</body>
+</html>

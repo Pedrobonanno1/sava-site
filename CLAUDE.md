@@ -34,3 +34,15 @@ Privacidade, termos e exclusão de conta moram no domínio do app (app.savatecno
 /termos, /excluir-conta), que é o endereço cadastrado na App Store. Aqui os arquivos `privacidade.html`,
 `termos.html` e `excluir-conta.html` só redirecionam pra lá (o GitHub Pages não faz 301; é refresh +
 canonical). Não recriar o texto aqui: duas versões no ar foi exatamente o que se quis evitar (09/11/2026).
+
+## A apresentação (`/apresentacao/`)
+
+Desde 11/12/2026, `apresentacao/` é a apresentação "SAVA × contabilidade tradicional" (6 cenas interativas), feita
+pra circular por link num grupo de médicos. É uma página solta: nada no site aponta pra ela, está fora do
+`sitemap.xml` e tem `noindex`. Um arquivo só, com duas formas decididas ao abrir: no computador, as cenas uma embaixo
+da outra; no celular (lado menor da tela abaixo de 600 px), uma cena por tela, passando de lado como carrossel.
+`?formato=celular` ou `?formato=computador` força uma delas. `og.jpg` é a prévia do link no WhatsApp.
+
+O teste das duas formas (10 cenários, em Chromium e WebKit) e o gerador da prévia não moram aqui: ficam com o
+Felipe, em `LINA Code/apresentacao-upgrade-cliente/site/`, com um `LEIA-ME.md`. O caminho seguro pra mudar a
+apresentação é por lá: editar, rodar o teste e copiar os dois arquivos pra cá.
